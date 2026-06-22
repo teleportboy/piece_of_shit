@@ -1,0 +1,21 @@
+# ── Build output ─────────────────────────────────────────────
+# firmware CMake build dir (newinc/build.sh)
+/newinc/build/
+# Rust/cargo build dir
+/incctl/target/
+# host-side firmware unit-test binary (newinc/test/ `make`)
+/newinc/test/tests
+
+# ── Stray build artifacts (defensive; real outputs live in build/) ──
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+
+# ── Editor / OS noise ────────────────────────────────────────
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~

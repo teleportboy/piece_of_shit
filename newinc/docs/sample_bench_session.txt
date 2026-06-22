@@ -1,0 +1,9 @@
+# incctl headless probe vs live IncV3 (real Rust transport + proto::parse_line)
+$ incctl --tcp 10.11.12.19:20003 --probe 'ping; get xl.odr; set xl.odr 416; get xl.odr; reg get 0x0f; read'
+> ping            Ok("pong fw=1.0 who=0x6a up_ms=292675")
+> get xl.odr      Val { name: "xl.odr", value: "208", unit: Some("Hz") }
+> set xl.odr 416  Ok("xl.odr=416")
+> get xl.odr      Val { name: "xl.odr", value: "416", unit: Some("Hz") }   # set took effect
+> reg get 0x0f    Reg { addr: 15, val: 106, name: "WHO_AM_I" }             # 106 = 0x6A
+> read            Tel(Telemetry { xl_mg: [133,984,81], g_mdps: [...], temp_c: 19.2, st: 1 })
+# + continuous Tel(...) telemetry, accel ~1g on Y, temp ~19.3 C

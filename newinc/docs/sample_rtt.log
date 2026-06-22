@@ -1,0 +1,13 @@
+
+
+=== IncV3 ISM330DLC register stand ===
+MCU LPC824M201JDH20  F_CPU=12000000 Hz  UART=115200 8N1  SPI mode 3 @ 1000000 Hz
+Power sensor (INC_PWR=1), waiting turn-on...
+WHO_AM_I = 0x6a (expect 0x6A) -> OK
+Configured: XL 104Hz +-2g, G 104Hz +-250dps, BDU, IF_INC, I2C off
+--- ISM330DLC register dump (93 regs) ---
+STATUS=0x00 [...]  XL_mg x=204 y=944 z=223  G_mdps x=-61 y=-3263 z=-70  T=19.28 C
+  raw  XL x=3348 y=15481 z=3662  G x=-7 y=-373 z=-8  T=-1466
+STATUS=0x02 [.G.]  XL_mg x=199 y=949 z=223  G_mdps x=-96 y=-3141 z=-61  T=19.30 C
+  raw  XL x=3277 y=15561 z=3671  G x=-11 y=-359 z=-7  T=-1461
+...(full register dump every ms, see firmware)...

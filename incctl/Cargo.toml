@@ -1,0 +1,18 @@
+[package]
+name = "incctl"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+anyhow = "1"
+serialport = { version = "4", optional = true }
+
+[features]
+default = []
+serial = ["dep:serialport"]
+
+[[bin]]
+name = "incctl"
+path = "src/main.rs"

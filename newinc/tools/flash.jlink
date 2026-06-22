@@ -1,0 +1,10 @@
+si SWD
+speed 4000
+device LPC824M201
+connect
+r
+halt
+loadfile build/incv3stand.hex
+r
+go
+exit

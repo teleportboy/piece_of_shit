@@ -1,0 +1,3247 @@
+{
+  "master": {
+    "mainRegisters": [
+      {
+        "name": "RESERVED",
+        "address": "0x00",
+        "access": "-",
+        "reset": "-"
+      },
+      {
+        "name": "FUNC_CFG_ACCESS",
+        "address": "0x01",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "RESERVED",
+        "address": "0x02",
+        "access": "-",
+        "reset": "-"
+      },
+      {
+        "name": "RESERVED",
+        "address": "0x03",
+        "access": "-",
+        "reset": "-"
+      },
+      {
+        "name": "SENSOR_SYNC_TIME_FRAME",
+        "address": "0x04",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "SENSOR_SYNC_RES_RATIO",
+        "address": "0x05",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "FIFO_CTRL1",
+        "address": "0x06",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "FIFO_CTRL2",
+        "address": "0x07",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "FIFO_CTRL3",
+        "address": "0x08",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "FIFO_CTRL4",
+        "address": "0x09",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "FIFO_CTRL5",
+        "address": "0x0A",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "DRDY_PULSE_CFG",
+        "address": "0x0B",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "RESERVED",
+        "address": "0x0C",
+        "access": "-",
+        "reset": "-"
+      },
+      {
+        "name": "INT1_CTRL",
+        "address": "0x0D",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "INT2_CTRL",
+        "address": "0x0E",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "WHO_AM_I",
+        "address": "0x0F",
+        "access": "R",
+        "reset": "0x6A"
+      },
+      {
+        "name": "CTRL1_XL",
+        "address": "0x10",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "CTRL2_G",
+        "address": "0x11",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "CTRL3_C",
+        "address": "0x12",
+        "access": "RW",
+        "reset": "0x04"
+      },
+      {
+        "name": "CTRL4_C",
+        "address": "0x13",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "CTRL5_C",
+        "address": "0x14",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "CTRL6_C",
+        "address": "0x15",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "CTRL7_G",
+        "address": "0x16",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "CTRL8_XL",
+        "address": "0x17",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "CTRL9_XL",
+        "address": "0x18",
+        "access": "RW",
+        "reset": "0xE0"
+      },
+      {
+        "name": "CTRL10_C",
+        "address": "0x19",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "MASTER_CONFIG",
+        "address": "0x1A",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "WAKE_UP_SRC",
+        "address": "0x1B",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "TAP_SRC",
+        "address": "0x1C",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "D6D_SRC",
+        "address": "0x1D",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "STATUS_REG / STATUS_SPIAux",
+        "address": "0x1E",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "RESERVED",
+        "address": "0x1F",
+        "access": "-",
+        "reset": "-"
+      },
+      {
+        "name": "OUT_TEMP_L",
+        "address": "0x20",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUT_TEMP_H",
+        "address": "0x21",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTX_L_G",
+        "address": "0x22",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTX_H_G",
+        "address": "0x23",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTY_L_G",
+        "address": "0x24",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTY_H_G",
+        "address": "0x25",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTZ_L_G",
+        "address": "0x26",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTZ_H_G",
+        "address": "0x27",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTX_L_XL",
+        "address": "0x28",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTX_H_XL",
+        "address": "0x29",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTY_L_XL",
+        "address": "0x2A",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTY_H_XL",
+        "address": "0x2B",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTZ_L_XL",
+        "address": "0x2C",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUTZ_H_XL",
+        "address": "0x2D",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB1_REG",
+        "address": "0x2E",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB2_REG",
+        "address": "0x2F",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB3_REG",
+        "address": "0x30",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB4_REG",
+        "address": "0x31",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB5_REG",
+        "address": "0x32",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB6_REG",
+        "address": "0x33",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB7_REG",
+        "address": "0x34",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB8_REG",
+        "address": "0x35",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB9_REG",
+        "address": "0x36",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB10_REG",
+        "address": "0x37",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB11_REG",
+        "address": "0x38",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB12_REG",
+        "address": "0x39",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "FIFO_STATUS1",
+        "address": "0x3A",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "FIFO_STATUS2",
+        "address": "0x3B",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "FIFO_STATUS3",
+        "address": "0x3C",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "FIFO_STATUS4",
+        "address": "0x3D",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "FIFO_DATA_OUT_L",
+        "address": "0x3E",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "FIFO_DATA_OUT_H",
+        "address": "0x3F",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "TIMESTAMP0_REG",
+        "address": "0x40",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "TIMESTAMP1_REG",
+        "address": "0x41",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "TIMESTAMP2_REG",
+        "address": "0x42",
+        "access": "RW",
+        "reset": "output"
+      },
+      {
+        "name": "RESERVED",
+        "address": "0x43-0x4C",
+        "access": "-",
+        "reset": "-"
+      },
+      {
+        "name": "SENSORHUB13_REG",
+        "address": "0x4D",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB14_REG",
+        "address": "0x4E",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB15_REG",
+        "address": "0x4F",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB16_REG",
+        "address": "0x50",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB17_REG",
+        "address": "0x51",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "SENSORHUB18_REG",
+        "address": "0x52",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "FUNC_SRC1",
+        "address": "0x53",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "FUNC_SRC2",
+        "address": "0x54",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "RESERVED",
+        "address": "0x55-0x57",
+        "access": "-",
+        "reset": "-"
+      },
+      {
+        "name": "TAP_CFG",
+        "address": "0x58",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "TAP_THS_6D",
+        "address": "0x59",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "INT_DUR2",
+        "address": "0x5A",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "WAKE_UP_THS",
+        "address": "0x5B",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "WAKE_UP_DUR",
+        "address": "0x5C",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "FREE_FALL",
+        "address": "0x5D",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "MD1_CFG",
+        "address": "0x5E",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "MD2_CFG",
+        "address": "0x5F",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "MASTER_CMD_CODE",
+        "address": "0x60",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "SENS_SYNC_SPI_ERROR_CODE",
+        "address": "0x61",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "RESERVED",
+        "address": "0x62-0x65",
+        "access": "-",
+        "reset": "-"
+      },
+      {
+        "name": "OUT_MAG_RAW_X_L",
+        "address": "0x66",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUT_MAG_RAW_X_H",
+        "address": "0x67",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUT_MAG_RAW_Y_L",
+        "address": "0x68",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUT_MAG_RAW_Y_H",
+        "address": "0x69",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUT_MAG_RAW_Z_L",
+        "address": "0x6A",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "OUT_MAG_RAW_Z_H",
+        "address": "0x6B",
+        "access": "R",
+        "reset": "output"
+      },
+      {
+        "name": "RESERVED",
+        "address": "0x6C-0x6E",
+        "access": "-",
+        "reset": "-"
+      },
+      {
+        "name": "INT_OIS",
+        "address": "0x6F",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "CTRL1_OIS",
+        "address": "0x70",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "CTRL2_OIS",
+        "address": "0x71",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "CTRL3_OIS",
+        "address": "0x72",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "X_OFS_USR",
+        "address": "0x73",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "Y_OFS_USR",
+        "address": "0x74",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "Z_OFS_USR",
+        "address": "0x75",
+        "access": "RW",
+        "reset": "0x00"
+      },
+      {
+        "name": "RESERVED",
+        "address": "0x76-0x7F",
+        "access": "-",
+        "reset": "-"
+      }
+    ],
+    "embeddedRegisters": [
+      {
+        "name": "SLV0_ADD",
+        "address": "0x02",
+        "access": "RW"
+      },
+      {
+        "name": "SLV0_SUBADD",
+        "address": "0x03",
+        "access": "RW"
+      },
+      {
+        "name": "SLAVE0_CONFIG",
+        "address": "0x04",
+        "access": "RW"
+      },
+      {
+        "name": "SLV1_ADD",
+        "address": "0x05",
+        "access": "RW"
+      },
+      {
+        "name": "SLV1_SUBADD",
+        "address": "0x06",
+        "access": "RW"
+      },
+      {
+        "name": "SLAVE1_CONFIG",
+        "address": "0x07",
+        "access": "RW"
+      },
+      {
+        "name": "SLV2_ADD",
+        "address": "0x08",
+        "access": "RW"
+      },
+      {
+        "name": "SLV2_SUBADD",
+        "address": "0x09",
+        "access": "RW"
+      },
+      {
+        "name": "SLAVE2_CONFIG",
+        "address": "0x0A",
+        "access": "RW"
+      },
+      {
+        "name": "SLV3_ADD",
+        "address": "0x0B",
+        "access": "RW"
+      },
+      {
+        "name": "SLV3_SUBADD",
+        "address": "0x0C",
+        "access": "RW"
+      },
+      {
+        "name": "SLAVE3_CONFIG",
+        "address": "0x0D",
+        "access": "RW"
+      },
+      {
+        "name": "DATAWRITE_SRC_MODE_SUB_SLV0",
+        "address": "0x0E",
+        "access": "RW"
+      },
+      {
+        "name": "RESERVED",
+        "address": "0x0F-0x15",
+        "access": "-"
+      },
+      {
+        "name": "MAG_SI_XX",
+        "address": "0x24",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_SI_XY",
+        "address": "0x25",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_SI_XZ",
+        "address": "0x26",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_SI_YX",
+        "address": "0x27",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_SI_YY",
+        "address": "0x28",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_SI_YZ",
+        "address": "0x29",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_SI_ZX",
+        "address": "0x2A",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_SI_ZY",
+        "address": "0x2B",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_SI_ZZ",
+        "address": "0x2C",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_OFFX_L",
+        "address": "0x2D",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_OFFX_H",
+        "address": "0x2E",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_OFFY_L",
+        "address": "0x2F",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_OFFY_H",
+        "address": "0x30",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_OFFZ_L",
+        "address": "0x31",
+        "access": "RW"
+      },
+      {
+        "name": "MAG_OFFZ_H",
+        "address": "0x32",
+        "access": "RW"
+      }
+    ],
+    "notes": "Bank switching: The MAIN bank is the default. To access the EMBEDDED functions bank (Table 227), set FUNC_CFG_EN bit to '1' in the FUNC_CFG_ACCESS register (MAIN address 0x01). All modifications of embedded-functions register content must be performed with the device in power-down mode. Restore by clearing FUNC_CFG_EN.\n\nReset/default value notes: The Table 20 \"Default\" column lists fixed reset values only for configuration registers; output/data registers show \"output\" (no fixed reset, value depends on measured data) and Reserved rows show \"-\". Hex defaults converted from the datasheet binary column: CTRL3_C reset = 00000100b = 0x04, CTRL9_XL reset = 11100000b = 0xE0, WHO_AM_I = 01101010b = 0x6A (Who-I-Am ID, read-only). All other config registers reset to 0x00. Access type \"r/w\" in the datasheet is reported as RW, \"r\" as R.\n\nReserved address ranges in MAIN bank: 0x00, 0x02-0x03, 0x0C, 0x1F, 0x43-0x4C, 0x55-0x57, 0x62-0x65, 0x6C-0x6E, 0x76-0x7F. In EMBEDDED bank: 0x0F-0x15 (and gaps 0x00-0x01, 0x16-0x23, 0x33+ are not listed). Reserved registers must not be written; writing may cause permanent damage. Boot-loaded registers contain factory calibration values and are auto-restored at power-up.\n\nDual-named register: address 0x1E is STATUS_REG when read via the primary (general-purpose) interface and STATUS_SPIAux when read via the auxiliary SPI for OIS data."
+  },
+  "spi": {
+    "cpol": 1,
+    "cpha": 1,
+    "spiModeNumber": 3,
+    "clockIdleLevel": "high — SPC is stopped/held high when CS is high (no transmission); idle state of the clock line is high (CPOL=1)",
+    "dataSampledOnEdge": "rising — SDI/SDO are driven on the falling edge of SPC and are captured/sampled on the rising edge of SPC",
+    "maxSclkMHz": 10,
+    "csActiveLevel": "active low — CS goes LOW at the start of the transmission and back HIGH at the end. CS is the SPI enable, controlled by the SPI master. Holding CS high selects/keeps the I2C interface (CS must be tied to Vdd_IO to use I2C); driving it low selects SPI and disables I2C.",
+    "readFirstByte": "0x80 | addr — bit0 of the command word is the R/W (RW̄) bit transmitted FIRST as the MSb of the first byte. For a READ the RW̄ bit = 1, followed by the 7-bit register address AD[6:0]. The first SPI byte = (1 << 7) | AD6..AD0 = 0x80 | register_address. (Frame bit order: bit0=RW̄=1, bits1-7=AD6..AD0.)",
+    "writeFirstByte": "addr (R/W bit = 0) — For a WRITE the RW̄ bit = 0 (the MSb of the first byte), followed by the 7-bit register address AD[6:0]. First SPI byte = 0x00 | register_address = the register address with bit7 cleared. (Frame bit order: bit0=RW̄=0, bits1-7=AD6..AD0.)",
+    "autoIncrement": "Controlled by the IF_INC bit in CTRL3_C (register 12h). Each register access is 16 clock pulses (1 command byte + 1 data byte); multi-byte transfers add blocks of 8 clock pulses. When IF_INC = 1, the register address used for read/write is auto-incremented by 1 at every 8-bit block, so consecutive registers are accessed without re-sending the address. When IF_INC = 0, the address stays the same for every block (repeated read/write of the same register). Same IF_INC bit also governs the I2C SUB auto-increment.",
+    "threeWireMode": "Selected by the SIM bit in CTRL3_C (register 12h). SIM = 1 enters 3-wire SPI mode; SIM = 0 keeps the default 4-wire mode. In 3-wire mode SDI and SDO are merged onto a single bidirectional line (SDA/SDI/SDO pin, labeled SDI/O), so only CS, SPC and SDI/O are used. The frame is identical (16 clocks: bit0=RW̄, bits1-7=AD[6:0], bits8-15=data DO[7:0] MSb first) and multiple-byte reads are also available in 3-wire mode.",
+    "notes": "Source: ISM330DLC datasheet (DocID030686 Rev 2), Section 6 \"Digital interfaces\", 6.5 \"SPI bus interface\" (pp. 41-44). Primary/main SPI is a 4-wire bus SLAVE using CS, SPC (serial port clock), SDI (input) and SDO (output); the device drives SDO starting at bit 8. Frame structure per Figures 11-15: bit0 = RW̄ (1=read, 0=write), bit1-7 = AD[6:0] register address, bit8-15 = data (MSb first), with further 8-bit blocks appended for multi-byte transfers. Mode 3 (CPOL=1, CPHA=1) is implied by: SPC stopped high when idle (CPOL=1) and data driven on falling edge / sampled on rising edge (CPHA=1). The 10 MHz max SPC frequency is the device SPI timing spec (from the AC electrical characteristics, not these section-6 pages). Note the pin-mux: this main SPI shares pins with I2C — CS tied high = I2C mode / SPI idle, CS low = SPI active. The device also has an auxiliary SPI (Section 6.3, Mode 3, pins OCS_Aux/SCx/SDI_Aux/SDO_Aux) and a master I2C (Section 6.2, Mode 2) which are separate from this primary interface. I2C can be permanently disabled via I2C_disable=1 in CTRL4_C (13h)."
+  },
+  "scale": {
+    "accelSensitivity": [
+      {
+        "fs": "±2 g",
+        "mgPerLSB": 0.061
+      },
+      {
+        "fs": "±4 g",
+        "mgPerLSB": 0.122
+      },
+      {
+        "fs": "±8 g",
+        "mgPerLSB": 0.244
+      },
+      {
+        "fs": "±16 g",
+        "mgPerLSB": 0.488
+      }
+    ],
+    "gyroSensitivity": [
+      {
+        "fs": "±125 dps",
+        "mdpsPerLSB": 4.375
+      },
+      {
+        "fs": "±250 dps",
+        "mdpsPerLSB": 8.75
+      },
+      {
+        "fs": "±500 dps",
+        "mdpsPerLSB": 17.5
+      },
+      {
+        "fs": "±1000 dps",
+        "mdpsPerLSB": 35
+      },
+      {
+        "fs": "±2000 dps",
+        "mdpsPerLSB": 70
+      }
+    ],
+    "tempLSBPerDegC": 256,
+    "tempZeroOffsetDegC": 25,
+    "whoAmIValue": "0x6A",
+    "turnOnTimeMs": 35,
+    "accelODR": [
+      {
+        "code": "0000",
+        "hz": "Power-down"
+      },
+      {
+        "code": "1011",
+        "hz": "1.6 Hz (low power only) / 12.5 Hz (high perf)"
+      },
+      {
+        "code": "0001",
+        "hz": "12.5 Hz"
+      },
+      {
+        "code": "0010",
+        "hz": "26 Hz"
+      },
+      {
+        "code": "0011",
+        "hz": "52 Hz"
+      },
+      {
+        "code": "0100",
+        "hz": "104 Hz"
+      },
+      {
+        "code": "0101",
+        "hz": "208 Hz"
+      },
+      {
+        "code": "0110",
+        "hz": "416 Hz"
+      },
+      {
+        "code": "0111",
+        "hz": "833 Hz"
+      },
+      {
+        "code": "1000",
+        "hz": "1.66 kHz"
+      },
+      {
+        "code": "1001",
+        "hz": "3.33 kHz"
+      },
+      {
+        "code": "1010",
+        "hz": "6.66 kHz"
+      },
+      {
+        "code": "11xx",
+        "hz": "Not allowed"
+      }
+    ],
+    "gyroODR": [
+      {
+        "code": "0000",
+        "hz": "Power-down"
+      },
+      {
+        "code": "0001",
+        "hz": "12.5 Hz"
+      },
+      {
+        "code": "0010",
+        "hz": "26 Hz"
+      },
+      {
+        "code": "0011",
+        "hz": "52 Hz"
+      },
+      {
+        "code": "0100",
+        "hz": "104 Hz"
+      },
+      {
+        "code": "0101",
+        "hz": "208 Hz"
+      },
+      {
+        "code": "0110",
+        "hz": "416 Hz"
+      },
+      {
+        "code": "0111",
+        "hz": "833 Hz"
+      },
+      {
+        "code": "1000",
+        "hz": "1.66 kHz"
+      },
+      {
+        "code": "1001",
+        "hz": "3.33 kHz"
+      },
+      {
+        "code": "1010",
+        "hz": "6.66 kHz"
+      },
+      {
+        "code": "1011",
+        "hz": "Not available"
+      }
+    ],
+    "notes": "Source: ST ISM330DLC datasheet DocID030686 Rev 2 (docs/ISM330DLC_datasheet.pdf). Note: the requested 'pages 12-16' were the TOC/overview; the mechanical/electrical tables are actually on PDF pages ~20-23 (Table 3 Mechanical characteristics, Table 4 Electrical characteristics, Table 5 Temperature sensor).\n\nWHO_AM_I (reg 0Fh, Table 49): fixed value 6Ah = 0x6A = 0b01101010 (read-only).\n\nAccel sensitivity LA_So (Table 3): typical values after factory calibration/trimming, tolerance ±3%. mg/LSB per full scale as listed.\n\nGyro sensitivity G_So (Table 3): typical, tolerance ±3%. mdps/LSB per full scale as listed.\n\nTemperature (Table 5): TSen = 256 LSB/°C (typ). Output is 0 LSB (typ) at 25 °C, so converted temp = 25 + (raw/256) °C. Temperature offset Toff spec ±15 °C; ADC resolution 16-bit; stabilization time 500 µs; refresh rate 52 Hz.\n\nTurn-on time Ton (Table 4 Electrical characteristics) = 35 ms (typ). Temperature stabilization time = 500 µs from power-on bit to valid temp data.\n\nACCEL ODR (CTRL1_XL reg 10h, bits ODR_XL[3:0] = CTRL1_XL[7:4], Table 52): codes give same Hz in both XL_HM_MODE=1 and =0 EXCEPT code 1011 which is 1.6 Hz (low power only) when XL_HM_MODE=1 but 12.5 Hz (high performance) when XL_HM_MODE=0. Codes 1100/1101/1110/1111 (i.e. ODR_XL3=1 & ODR_XL2=1) = Not allowed. Default 0000. FS_XL[1:0] (CTRL1_XL bits[3:2]): 00=±2g, 01=±16g, 10=±4g, 11=±8g (note non-monotonic mapping, default 00=±2g).\n\nGYRO ODR (CTRL2_G reg 11h, bits ODR_G[3:0] = CTRL2_G[7:4], Table 55): code 1011 = Not available; codes 11xx not listed. Default 0000. Full-scale: FS_G[1:0] (CTRL2_G bits[3:2]): 00=±250, 01=±500, 10=±1000, 11=±2000 dps; plus separate FS_125 bit (CTRL2_G bit1): 1 = ±125 dps (overrides FS_G), default 0. CTRL2_G bit0 must be 0."
+  },
+  "detailRegisters": [
+    {
+      "name": "FUNC_CFG_ACCESS",
+      "address": "01h",
+      "reset": "00h",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "FUNC_CFG_EN",
+          "description": "Enable access to the embedded functions configuration registers. Default value: 0.",
+          "values": "0: register access disabled; 1: register access enabled"
+        },
+        {
+          "bits": "6:0",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device.",
+          "values": "0"
+        }
+      ]
+    },
+    {
+      "name": "SENSOR_SYNC_TIME_FRAME",
+      "address": "04h",
+      "reset": "00h",
+      "fields": [
+        {
+          "bits": "7:4",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device.",
+          "values": "0"
+        },
+        {
+          "bits": "3:0",
+          "name": "TPH_[3:0]",
+          "description": "Sensor synchronization time frame with the step of 500 ms and full range of 5 s. Unsigned 8-bit. Default value: 0000 0000 (sensor sync disabled).",
+          "values": ""
+        }
+      ]
+    },
+    {
+      "name": "SENSOR_SYNC_RES_RATIO",
+      "address": "05h",
+      "reset": "00h",
+      "fields": [
+        {
+          "bits": "7:2",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device.",
+          "values": "0"
+        },
+        {
+          "bits": "1:0",
+          "name": "RR_[1:0]",
+          "description": "Resolution ratio of error code for sensor synchronization.",
+          "values": "00: SensorSync, Res_Ratio = 2^-11; 01: Res_Ratio = 2^-12; 10: Res_Ratio = 2^-13; 11: Res_Ratio = 2^-14"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL1",
+      "address": "06h",
+      "reset": "00h",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "FTH_[7:0]",
+          "description": "FIFO threshold level setting (lower 8 bits). Default value: 0000 0000. Watermark flag rises when the number of bytes written to FIFO after the next write is greater than or equal to the threshold level. Minimum resolution for the FIFO is 1 LSB = 2 bytes (1 word). For complete watermark threshold consider FTH_[10:8] in FIFO_CTRL2 (07h).",
+          "values": ""
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL2",
+      "address": "07h",
+      "reset": "00h",
+      "fields": [
+        {
+          "bits": "7:4",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device.",
+          "values": "0"
+        },
+        {
+          "bits": "3",
+          "name": "FIFO_TEMP_EN",
+          "description": "Enable the temperature data storage in FIFO. Default: 0.",
+          "values": "0: temperature not included in FIFO; 1: temperature included in FIFO"
+        },
+        {
+          "bits": "2:0",
+          "name": "FTH_[10:8]",
+          "description": "FIFO threshold level setting (upper 3 bits). Default value: 0000. Watermark flag rises when the number of bytes written to FIFO after the next write is greater than or equal to the threshold level. Minimum resolution for the FIFO is 1 LSB = 2 bytes (1 word). For complete watermark threshold consider FTH_[7:0] in FIFO_CTRL1 (06h).",
+          "values": ""
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL3",
+      "address": "08h",
+      "reset": "00h",
+      "fields": [
+        {
+          "bits": "7:6",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device.",
+          "values": "0"
+        },
+        {
+          "bits": "5:3",
+          "name": "DEC_FIFO_GYRO[2:0]",
+          "description": "Gyro FIFO (first data set) decimation setting. Default: 000.",
+          "values": "000: Gyro sensor not in FIFO; 001: No decimation; 010: factor 2; 011: factor 3; 100: factor 4; 101: factor 8; 110: factor 16; 111: factor 32"
+        },
+        {
+          "bits": "2:0",
+          "name": "DEC_FIFO_XL[2:0]",
+          "description": "Accelerometer FIFO (second data set) decimation setting. Default: 000.",
+          "values": "000: Accelerometer sensor not in FIFO; 001: No decimation; 010: factor 2; 011: factor 3; 100: factor 4; 101: factor 8; 110: factor 16; 111: factor 32"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL4",
+      "address": "09h",
+      "reset": "00h",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "STOP_ON_FTH",
+          "description": "Enable FIFO threshold level use. Default value: 0.",
+          "values": "0: FIFO depth is not limited; 1: FIFO depth is limited to threshold level"
+        },
+        {
+          "bits": "6",
+          "name": "ONLY_HIGH_DATA",
+          "description": "8-bit data storage in FIFO. Default: 0.",
+          "values": "0: disable MSByte only memorization in FIFO for XL and Gyro; 1: enable MSByte only memorization in FIFO for XL and Gyro"
+        },
+        {
+          "bits": "5:3",
+          "name": "DEC_DS4_FIFO[2:0]",
+          "description": "Fourth FIFO data set decimation setting. Default: 000.",
+          "values": "000: Fourth FIFO data set not in FIFO; 001: No decimation; 010: factor 2; 011: factor 3; 100: factor 4; 101: factor 8; 110: factor 16; 111: factor 32"
+        },
+        {
+          "bits": "2:0",
+          "name": "DEC_DS3_FIFO[2:0]",
+          "description": "Third FIFO data set decimation setting. Default: 000.",
+          "values": "000: Third FIFO data set not in FIFO; 001: No decimation; 010: factor 2; 011: factor 3; 100: factor 4; 101: factor 8; 110: factor 16; 111: factor 32"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL5",
+      "address": "0Ah",
+      "reset": "00h",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device.",
+          "values": "0"
+        },
+        {
+          "bits": "6:3",
+          "name": "ODR_FIFO_[3:0]",
+          "description": "FIFO ODR selection, setting FIFO_MODE also. Default: 0000. If the device works at an ODR slower than the one selected, FIFO ODR is limited to that ODR value; these bits are effective if DATA_VALID_SEL FIFO bit of MASTER_CONFIG (1Ah) is set to 0.",
+          "values": "0000: FIFO disabled; 0001: 12.5 Hz; 0010: 26 Hz; 0011: 52 Hz; 0100: 104 Hz; 0101: 208 Hz; 0110: 416 Hz; 0111: 833 Hz; 1000: 1.66 kHz; 1001: 3.33 kHz; 1010: 6.66 kHz"
+        },
+        {
+          "bits": "2:0",
+          "name": "FIFO_MODE_[2:0]",
+          "description": "FIFO mode selection bits, setting ODR_FIFO also. Default value: 000.",
+          "values": "000: Bypass mode (FIFO disabled); 001: FIFO mode, stops collecting when FIFO full; 010: Reserved; 011: Continuous mode until trigger deasserted, then FIFO mode; 100: Bypass mode until trigger deasserted, then Continuous mode; 101: Reserved; 110: Continuous mode (if FIFO full, new sample overwrites older); 111: Reserved"
+        }
+      ]
+    },
+    {
+      "name": "DRDY_PULSE_CFG",
+      "address": "0Bh",
+      "reset": "00h",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "DRDY_PULSED",
+          "description": "Enable pulsed data-ready mode. Default value: 0.",
+          "values": "0: Data-ready latched mode (returns to 0 only after output data read); 1: Data-ready pulsed mode (pulses are 75 us long)"
+        },
+        {
+          "bits": "6:0",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device.",
+          "values": "0"
+        }
+      ]
+    },
+    {
+      "name": "INT1_CTRL",
+      "address": "0Dh",
+      "reset": "00h",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "(reserved)",
+          "description": "Reserved (default 0).",
+          "values": "0"
+        },
+        {
+          "bits": "6",
+          "name": "(reserved)",
+          "description": "Reserved (default 0).",
+          "values": "0"
+        },
+        {
+          "bits": "5",
+          "name": "INT1_FULL_FLAG",
+          "description": "FIFO full flag interrupt enable on INT1 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "4",
+          "name": "INT1_FIFO_OVR",
+          "description": "FIFO overrun interrupt on INT1 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "3",
+          "name": "INT1_FTH",
+          "description": "FIFO threshold interrupt on INT1 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "2",
+          "name": "INT1_BOOT",
+          "description": "Boot status available on INT1 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "1",
+          "name": "INT1_DRDY_G",
+          "description": "Gyroscope Data Ready on INT1 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "0",
+          "name": "INT1_DRDY_XL",
+          "description": "Accelerometer Data Ready on INT1 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        }
+      ]
+    },
+    {
+      "name": "INT2_CTRL",
+      "address": "0Eh",
+      "reset": "00h",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "(reserved)",
+          "description": "Reserved (default 0).",
+          "values": "0"
+        },
+        {
+          "bits": "6",
+          "name": "(reserved)",
+          "description": "Reserved (default 0).",
+          "values": "0"
+        },
+        {
+          "bits": "5",
+          "name": "INT2_FULL_FLAG",
+          "description": "FIFO full flag interrupt enable on INT2 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "4",
+          "name": "INT2_FIFO_OVR",
+          "description": "FIFO overrun interrupt on INT2 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "3",
+          "name": "INT2_FTH",
+          "description": "FIFO threshold interrupt on INT2 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "2",
+          "name": "INT2_DRDY_TEMP",
+          "description": "Temperature Data Ready on INT2 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "1",
+          "name": "INT2_DRDY_G",
+          "description": "Gyroscope Data Ready on INT2 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "0",
+          "name": "INT2_DRDY_XL",
+          "description": "Accelerometer Data Ready on INT2 pad. Default value: 0.",
+          "values": "0: disabled; 1: enabled"
+        }
+      ]
+    },
+    {
+      "name": "WHO_AM_I",
+      "address": "0Fh",
+      "reset": "6Ah",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "WHO_AM_I",
+          "description": "Device identification register. Read-only. Value is fixed at 6Ah (binary 0110 1010).",
+          "values": "6Ah"
+        }
+      ]
+    },
+    {
+      "name": "CTRL1_XL",
+      "address": "0x10",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:4",
+          "name": "ODR_XL[3:0]",
+          "description": "Accelerometer output data rate and power mode selection. Default 0000. Selected rate depends on XL_HM_MODE (CTRL6_C bit XL_HM_MODE).",
+          "values": "0000: Power-down; 0011: 1.6Hz (LP only, HM=1) / 12.5Hz (HM=0); 0001: 12.5Hz; 0010: 26Hz; 0011: 52Hz; 0100: 104Hz (normal/HP); 0101: 208Hz (normal/HP); 0110: 416Hz (HP); 0111: 833Hz (HP); 1000: 1.66kHz (HP); 1001: 3.33kHz (HP); 1010: 6.66kHz (HP); 11xx: Not allowed. (When XL_HM_MODE=1 the lower rates are low-power/normal modes; when XL_HM_MODE=0 all are high performance)"
+        },
+        {
+          "bits": "3:2",
+          "name": "FS_XL[1:0]",
+          "description": "Accelerometer full-scale selection. Default 00.",
+          "values": "00: +/-2 g; 01: +/-16 g; 10: +/-4 g; 11: +/-8 g"
+        },
+        {
+          "bits": "1",
+          "name": "LPF1_BW_SEL",
+          "description": "Accelerometer digital LPF (LPF1) bandwidth selection. For bandwidth selection refer to CTRL8_XL (17h).",
+          "values": ""
+        },
+        {
+          "bits": "0",
+          "name": "BW0_XL",
+          "description": "Accelerometer analog chain bandwidth selection (only for accelerometer ODR >= 1.67 kHz).",
+          "values": "0: BW @ 1.5 kHz; 1: BW @ 400 Hz"
+        }
+      ]
+    },
+    {
+      "name": "CTRL2_G",
+      "address": "0x11",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:4",
+          "name": "ODR_G[3:0]",
+          "description": "Gyroscope output data rate selection. Default 0000. Selected rate depends on G_HM_MODE.",
+          "values": "0000: Power-down; 0001: 12.5Hz; 0010: 26Hz; 0011: 52Hz; 0100: 104Hz (normal/HP); 0101: 208Hz (normal/HP); 0110: 416Hz (HP); 0111: 833Hz (HP); 1000: 1.66kHz (HP); 1001: 3.33kHz (HP); 1010: 6.66kHz (HP); 1011: Not available. (When G_HM_MODE=1 the lower rates are low-power/normal modes; when G_HM_MODE=0 all are high performance)"
+        },
+        {
+          "bits": "3:2",
+          "name": "FS_G[1:0]",
+          "description": "Gyroscope full-scale selection. Default 00.",
+          "values": "00: +/-250 dps; 01: +/-500 dps; 10: +/-1000 dps; 11: +/-2000 dps"
+        },
+        {
+          "bits": "1",
+          "name": "FS_125",
+          "description": "Gyroscope full-scale at +/-125 dps. Default 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "0",
+          "name": "(reserved)",
+          "description": "This bit must be set to '0' for the correct operation of the device.",
+          "values": "0"
+        }
+      ]
+    },
+    {
+      "name": "CTRL3_C",
+      "address": "0x12",
+      "reset": "0x04",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "BOOT",
+          "description": "Reboots memory content. Default 0.",
+          "values": "0: normal mode; 1: reboot memory content"
+        },
+        {
+          "bits": "6",
+          "name": "BDU",
+          "description": "Block Data Update. Default 0.",
+          "values": "0: continuous update; 1: output registers not updated until MSB and LSB have been read"
+        },
+        {
+          "bits": "5",
+          "name": "H_LACTIVE",
+          "description": "Interrupt activation level. Default 0.",
+          "values": "0: interrupt output pads active high; 1: interrupt output pads active low"
+        },
+        {
+          "bits": "4",
+          "name": "PP_OD",
+          "description": "Push-pull/open-drain selection on INT1 and INT2 pads. Default 0.",
+          "values": "0: push-pull mode; 1: open-drain mode"
+        },
+        {
+          "bits": "3",
+          "name": "SIM",
+          "description": "SPI Serial Interface Mode selection. Default 0.",
+          "values": "0: 4-wire interface; 1: 3-wire interface"
+        },
+        {
+          "bits": "2",
+          "name": "IF_INC",
+          "description": "Register address automatically incremented during a multiple byte access with a serial interface (I2C or SPI). Default 1.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "1",
+          "name": "BLE",
+          "description": "Big/Little Endian Data selection. Default 0.",
+          "values": "0: data LSB @ lower address; 1: data MSB @ lower address"
+        },
+        {
+          "bits": "0",
+          "name": "SW_RESET",
+          "description": "Software reset. Default 0. This bit is automatically cleared.",
+          "values": "0: normal mode; 1: reset device"
+        }
+      ]
+    },
+    {
+      "name": "CTRL4_C",
+      "address": "0x13",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "DEN_XL_EN",
+          "description": "Extend DEN functionality to accelerometer sensor. Default 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "6",
+          "name": "SLEEP",
+          "description": "Gyroscope sleep mode enable. Default 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "5",
+          "name": "INT2_on_INT1",
+          "description": "All interrupt signals available on INT1 pad enable. Default 0.",
+          "values": "0: interrupt signals divided between INT1 and INT2 pads; 1: all interrupt signals in logic or on INT1 pad"
+        },
+        {
+          "bits": "4",
+          "name": "DEN_DRDY_INT1",
+          "description": "DEN DRDY signal on INT1 pad. Default 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "3",
+          "name": "DRDY_MASK",
+          "description": "Configuration 1 data available enable bit. Default 0.",
+          "values": "0: DA timer disabled; 1: DA timer enabled"
+        },
+        {
+          "bits": "2",
+          "name": "I2C_disable",
+          "description": "Disable I2C interface. Default 0.",
+          "values": "0: both I2C and SPI enabled; 1: I2C disabled, SPI only"
+        },
+        {
+          "bits": "1",
+          "name": "LPF1_SEL_G",
+          "description": "Enable gyroscope digital LPF1 if auxiliary SPI is disabled; the bandwidth can be selected through FTYPE[1:0] in CTRL6_C (15h). Default 0.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "0",
+          "name": "(reserved)",
+          "description": "This bit must be set to '0' for the correct operation of the device.",
+          "values": "0"
+        }
+      ]
+    },
+    {
+      "name": "CTRL5_C",
+      "address": "0x14",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:5",
+          "name": "ROUNDING[2:0]",
+          "description": "Circular burst-mode (rounding) read from output registers through the primary interface. Default 000.",
+          "values": "000: No rounding; 001: Accelerometer only; 010: Gyroscope only; 011: Gyroscope + accelerometer; 100: SENSORHUB1_REG(2Eh) to SENSORHUB6_REG(33h) only; 101: Accelerometer + SENSORHUB1_REG(2Eh) to SENSORHUB6_REG(33h); 110: Gyroscope + accelerometer + SENSORHUB1_REG(2Eh) to SENSORHUB6_REG(33h) and SENSORHUB7_REG(34h) to SENSORHUB12_REG(39h); 111: Gyroscope + accelerometer + SENSORHUB1_REG(2Eh) to SENSORHUB6_REG(33h)"
+        },
+        {
+          "bits": "4",
+          "name": "DEN_LH",
+          "description": "DEN active level configuration. Default 0.",
+          "values": "0: active low; 1: active high"
+        },
+        {
+          "bits": "3:2",
+          "name": "ST_G[1:0]",
+          "description": "Angular rate sensor (gyroscope) self-test enable. Default 00.",
+          "values": "00: Normal mode (self-test disabled); 01: Positive sign self-test; 10: Not allowed; 11: Negative sign self-test"
+        },
+        {
+          "bits": "1:0",
+          "name": "ST_XL[1:0]",
+          "description": "Linear acceleration sensor (accelerometer) self-test enable. Default 00.",
+          "values": "00: Normal mode (self-test disabled); 01: Positive sign self-test; 10: Negative sign self-test; 11: Not allowed"
+        }
+      ]
+    },
+    {
+      "name": "CTRL6_C",
+      "address": "0x15",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "TRIG_EN",
+          "description": "DEN data edge-sensitive trigger enable. Refer to Table 67 (trigger mode selection, combined with LVL1_EN and LVL2_EN).",
+          "values": "TRIG_EN,LVL1_EN,LVL2_EN = 100: Edge-sensitive trigger; 010: Level-sensitive trigger; 011: Level-sensitive latched; 110: Level-sensitive FIFO enable"
+        },
+        {
+          "bits": "6",
+          "name": "LVL1_EN",
+          "description": "DEN data level-sensitive trigger enable. Refer to Table 67 (combined with TRIG_EN and LVL2_EN).",
+          "values": "See TRIG_EN/LVL1_EN/LVL2_EN combinations: 100/010/011/110"
+        },
+        {
+          "bits": "5",
+          "name": "LVL2_EN",
+          "description": "DEN level-sensitive latched enable. Refer to Table 67 (combined with TRIG_EN and LVL1_EN).",
+          "values": "See TRIG_EN/LVL1_EN/LVL2_EN combinations: 100/010/011/110"
+        },
+        {
+          "bits": "4",
+          "name": "XL_HM_MODE",
+          "description": "High-performance operating mode disable for accelerometer. Default 0.",
+          "values": "0: high-performance operating mode enabled; 1: high-performance operating mode disabled"
+        },
+        {
+          "bits": "3",
+          "name": "USR_OFF_W",
+          "description": "Weight of XL user offset bits of registers X_OFS_USR (73h), Y_OFS_USR (74h), Z_OFS_USR (75h).",
+          "values": "0: 2^-10 g/LSB; 1: 2^-6 g/LSB"
+        },
+        {
+          "bits": "2",
+          "name": "(reserved)",
+          "description": "This bit must be set to '0' for the correct operation of the device.",
+          "values": "0"
+        },
+        {
+          "bits": "1:0",
+          "name": "FTYPE[1:0]",
+          "description": "Gyroscope low-pass filter (LPF1) bandwidth selection. Table 68 shows selectable bandwidth values (available if auxiliary SPI is disabled). BW depends on gyroscope ODR.",
+          "values": "Per FTYPE @ ODR 800Hz/1.6kHz/3.3kHz/6.6kHz: 00: 245/315/343/351 Hz; 01: 195/224/234/237 Hz; 10: 155/168/172/173 Hz; 11: 293/505/925/937 Hz"
+        }
+      ]
+    },
+    {
+      "name": "CTRL7_G",
+      "address": "0x16",
+      "reset": "0x00 (derived: G_HM_MODE=0, HP_EN_G=0, HPM_G[1:0]=00, ROUNDING_STATUS=0, reserved=0; access r/w)",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "G_HM_MODE",
+          "description": "High-performance operating mode disable for gyroscope. Default: 0",
+          "values": "0: high-performance mode enabled; 1: high-performance mode disabled"
+        },
+        {
+          "bits": "6",
+          "name": "HP_EN_G",
+          "description": "Gyroscope digital high-pass filter enable. Filter enabled only if gyro is in HP mode. Default: 0",
+          "values": "0: HPF disabled; 1: HPF enabled"
+        },
+        {
+          "bits": "5:4",
+          "name": "HPM_G[1:0]",
+          "description": "Gyroscope digital HP filter cutoff selection. Default: 00",
+          "values": "00 = 16 mHz; 01 = 65 mHz; 10 = 260 mHz; 11 = 1.04 Hz"
+        },
+        {
+          "bits": "3",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        },
+        {
+          "bits": "2",
+          "name": "ROUNDING_STATUS",
+          "description": "Source register rounding function on WAKE_UP_SRC (1Bh), TAP_SRC (1Ch), D6D_SRC (1Dh), STATUS_REG (1Eh) and FUNC_SRC1 (53h) registers in the primary interface. Default: 0",
+          "values": "0: rounding disabled; 1: rounding enabled"
+        },
+        {
+          "bits": "1",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        },
+        {
+          "bits": "0",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        }
+      ]
+    },
+    {
+      "name": "CTRL8_XL",
+      "address": "0x17",
+      "reset": "0x00 (derived: all functional bits default 0; reserved bit1=0; access r/w)",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "LPF2_XL_EN",
+          "description": "Accelerometer low-pass filter LPF2 selection. Refer to Figure 9 (bandwidth table 73).",
+          "values": "0: LPF2 not selected; 1: LPF2 selected (see Table 73)"
+        },
+        {
+          "bits": "6:5",
+          "name": "HPCF_XL[1:0]",
+          "description": "Accelerometer LPF2 and high-pass filter configuration and cutoff setting. Refer to Table 73.",
+          "values": "see Table 73 (cutoff ODR/50, ODR/100, ODR/9, ODR/400 depending on path)"
+        },
+        {
+          "bits": "4",
+          "name": "HP_REF_MODE",
+          "description": "Enable HP filter reference mode. Default: 0. When enabled, the first output data has to be discarded.",
+          "values": "0: disabled; 1: enabled"
+        },
+        {
+          "bits": "3",
+          "name": "INPUT_COMPOSITE",
+          "description": "Composite filter input selection. Default: 0",
+          "values": "0: ODR/2 low pass filtered sent to composite filter (default); 1: ODR/4 low pass filtered sent to composite filter"
+        },
+        {
+          "bits": "2",
+          "name": "HP_SLOPE_XL_EN",
+          "description": "Accelerometer slope filter / high-pass filter selection. Refer to Figure 9 (Table 73).",
+          "values": "0: low-pass path; 1: high-pass (slope) path"
+        },
+        {
+          "bits": "1",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        },
+        {
+          "bits": "0",
+          "name": "LOW_PASS_ON_6D",
+          "description": "LPF2 on 6D function selection. Refer to Figure 9.",
+          "values": "0: LPF2 not applied to 6D; 1: LPF2 applied to 6D"
+        }
+      ]
+    },
+    {
+      "name": "CTRL9_XL",
+      "address": "0x18",
+      "reset": "0xE0 (derived: DEN_X=1, DEN_Y=1, DEN_Z=1 default; DEN_XL_G=0, SOFT_EN=0, reserved bits=0; access r/w)",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "DEN_X",
+          "description": "DEN value stored in LSB of X-axis. Default value: 1",
+          "values": "0: DEN not stored in X-axis LSB; 1: DEN stored in X-axis LSB"
+        },
+        {
+          "bits": "6",
+          "name": "DEN_Y",
+          "description": "DEN value stored in LSB of Y-axis. Default value: 1",
+          "values": "0: DEN not stored in Y-axis LSB; 1: DEN stored in Y-axis LSB"
+        },
+        {
+          "bits": "5",
+          "name": "DEN_Z",
+          "description": "DEN value stored in LSB of Z-axis. Default value: 1",
+          "values": "0: DEN not stored in Z-axis LSB; 1: DEN stored in Z-axis LSB"
+        },
+        {
+          "bits": "4",
+          "name": "DEN_XL_G",
+          "description": "DEN stamping sensor selection. Default value: 0",
+          "values": "0: DEN pin info stamped in the gyroscope axis selected by bits [7:5]; 1: DEN pin info stamped in the accelerometer axis selected by bits [7:5]"
+        },
+        {
+          "bits": "3",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        },
+        {
+          "bits": "2",
+          "name": "SOFT_EN",
+          "description": "Enable soft-iron correction algorithm for magnetometer. Effective only if IRON_EN of MASTER_CONFIG (1Ah) and FUNC_EN of CTRL10_C (19h) are set to 1. Default value: 0",
+          "values": "0: soft-iron correction algorithm disabled; 1: soft-iron correction algorithm enabled"
+        },
+        {
+          "bits": "1",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        },
+        {
+          "bits": "0",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        }
+      ]
+    },
+    {
+      "name": "CTRL10_C",
+      "address": "0x19",
+      "reset": "0x00 (derived: TIMER_EN=0, TILT_EN=0, FUNC_EN=0 default; reserved bits=0; access r/w)",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        },
+        {
+          "bits": "6",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        },
+        {
+          "bits": "5",
+          "name": "TIMER_EN",
+          "description": "Enable timestamp count. The count is saved in TIMESTAMP0_REG (40h), TIMESTAMP1_REG (41h) and TIMESTAMP2_REG (42h). Default: 0",
+          "values": "0: timestamp count disabled; 1: timestamp count enabled"
+        },
+        {
+          "bits": "4",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        },
+        {
+          "bits": "3",
+          "name": "TILT_EN",
+          "description": "Enable tilt calculation. Effective if FUNC_EN bit is set to 1.",
+          "values": "0: tilt calculation disabled; 1: tilt calculation enabled"
+        },
+        {
+          "bits": "2",
+          "name": "FUNC_EN",
+          "description": "Enable embedded functionalities (tilt, sensor hub and ironing). Default value: 0",
+          "values": "0: disable functionalities of embedded functions and accelerometer filters; 1: enable functionalities of embedded functions and accelerometer filters"
+        },
+        {
+          "bits": "1",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        },
+        {
+          "bits": "0",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        }
+      ]
+    },
+    {
+      "name": "MASTER_CONFIG",
+      "address": "0x1A",
+      "reset": "0x00 (derived: all functional bits default 0; reserved bit5=0; access r/w)",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "DRDY_ON_INT1",
+          "description": "Manage the Master DRDY signal on INT1 pad. Default: 0",
+          "values": "0: disable Master DRDY on INT1; 1: enable Master DRDY on INT1"
+        },
+        {
+          "bits": "6",
+          "name": "DATA_VALID_SEL_FIFO",
+          "description": "Selection of FIFO data-valid signal. Default value: 0",
+          "values": "0: data-valid signal used to write data in FIFO is the XL/Gyro data-ready; 1: data-valid signal used to write data in FIFO is the sensor hub data-ready"
+        },
+        {
+          "bits": "5",
+          "name": "(reserved)",
+          "description": "Must be set to 0 for correct operation of the device",
+          "values": "0"
+        },
+        {
+          "bits": "4",
+          "name": "START_CONFIG",
+          "description": "Sensor Hub trigger signal selection. Default value: 0",
+          "values": "0: Sensor hub signal is the XL/Gyro data-ready; 1: Sensor hub signal external from INT2 pad"
+        },
+        {
+          "bits": "3",
+          "name": "PULL_UP_EN",
+          "description": "Auxiliary I2C pull-up. Default value: 0",
+          "values": "0: internal pull-up on auxiliary I2C line disabled; 1: internal pull-up on auxiliary I2C line enabled"
+        },
+        {
+          "bits": "2",
+          "name": "PASS_THROUGH_MODE",
+          "description": "I2C interface pass-through. Default value: 0",
+          "values": "0: pass-through disabled; 1: pass-through enabled"
+        },
+        {
+          "bits": "1",
+          "name": "IRON_EN",
+          "description": "Enable hard-iron correction algorithm for magnetometer. Effective if FUNC_EN bit is set to 1. Default value: 0",
+          "values": "0: hard-iron correction algorithm disabled; 1: hard-iron correction algorithm enabled"
+        },
+        {
+          "bits": "0",
+          "name": "MASTER_ON",
+          "description": "Sensor hub I2C master enable. Effective if FUNC_EN bit is set to 1. Default: 0",
+          "values": "0: master I2C of sensor hub disabled; 1: master I2C of sensor hub enabled"
+        }
+      ]
+    },
+    {
+      "name": "WAKE_UP_SRC",
+      "address": "0x1B",
+      "reset": "0x00 (read-only status register; all event/status bits default 0)",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "6",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "5",
+          "name": "FF_IA",
+          "description": "Free-fall event detection status. Default: 0",
+          "values": "0: free-fall event not detected; 1: free-fall event detected"
+        },
+        {
+          "bits": "4",
+          "name": "SLEEP_STATE_IA",
+          "description": "Sleep event status. Default value: 0",
+          "values": "0: sleep event not detected; 1: sleep event detected"
+        },
+        {
+          "bits": "3",
+          "name": "WU_IA",
+          "description": "Wakeup event detection status. Default value: 0",
+          "values": "0: wakeup event not detected; 1: wakeup event detected"
+        },
+        {
+          "bits": "2",
+          "name": "X_WU",
+          "description": "Wakeup event detection status on X-axis. Default value: 0",
+          "values": "0: wakeup event on X-axis not detected; 1: wakeup event on X-axis detected"
+        },
+        {
+          "bits": "1",
+          "name": "Y_WU",
+          "description": "Wakeup event detection status on Y-axis. Default value: 0",
+          "values": "0: wakeup event on Y-axis not detected; 1: wakeup event on Y-axis detected"
+        },
+        {
+          "bits": "0",
+          "name": "Z_WU",
+          "description": "Wakeup event detection status on Z-axis. Default value: 0",
+          "values": "0: wakeup event on Z-axis not detected; 1: wakeup event on Z-axis detected"
+        }
+      ]
+    },
+    {
+      "name": "TAP_SRC",
+      "address": "0x1C",
+      "reset": "0x00 (read-only status register; all event/status bits default 0)",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "6",
+          "name": "TAP_IA",
+          "description": "Tap event detection status. Default: 0",
+          "values": "0: tap event not detected; 1: tap event detected"
+        },
+        {
+          "bits": "5",
+          "name": "SINGLE_TAP",
+          "description": "Single-tap event status. Default value: 0",
+          "values": "0: single tap event not detected; 1: single tap event detected"
+        },
+        {
+          "bits": "4",
+          "name": "DOUBLE_TAP",
+          "description": "Double-tap event detection status. Default value: 0",
+          "values": "0: double-tap event not detected; 1: double-tap event detected"
+        },
+        {
+          "bits": "3",
+          "name": "TAP_SIGN",
+          "description": "Sign of acceleration detected by tap event. Default: 0",
+          "values": "0: positive sign of acceleration detected by tap event; 1: negative sign of acceleration detected by tap event"
+        },
+        {
+          "bits": "2",
+          "name": "X_TAP",
+          "description": "Tap event detection status on X-axis. Default value: 0",
+          "values": "0: tap event on X-axis not detected; 1: tap event on X-axis detected"
+        },
+        {
+          "bits": "1",
+          "name": "Y_TAP",
+          "description": "Tap event detection status on Y-axis. Default value: 0",
+          "values": "0: tap event on Y-axis not detected; 1: tap event on Y-axis detected"
+        },
+        {
+          "bits": "0",
+          "name": "Z_TAP",
+          "description": "Tap event detection status on Z-axis. Default value: 0",
+          "values": "0: tap event on Z-axis not detected; 1: tap event on Z-axis detected"
+        }
+      ]
+    },
+    {
+      "name": "D6D_SRC",
+      "address": "0x1D",
+      "reset": "0x00 (read-only status register; D6D_IA and all axis event bits default 0)",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "DEN_DRDY",
+          "description": "DEN data-ready signal. Set high when data output is related to the data coming from a DEN active condition. The DEN data-ready signal can be latched or pulsed depending on the dataready_pulsed bit of the DRDY_PULSE_CFG (0Bh) register.",
+          "values": "see DRDY_PULSE_CFG (0Bh) for latched/pulsed behavior"
+        },
+        {
+          "bits": "6",
+          "name": "D6D_IA",
+          "description": "Interrupt active for change position portrait, landscape, face-up, face-down. Default value: 0",
+          "values": "0: change position not detected; 1: change position detected"
+        },
+        {
+          "bits": "5",
+          "name": "ZH",
+          "description": "Z-axis high event (over threshold). Default value: 0",
+          "values": "0: event not detected; 1: event (over threshold) detected"
+        },
+        {
+          "bits": "4",
+          "name": "ZL",
+          "description": "Z-axis low event (under threshold). Default value: 0",
+          "values": "0: event not detected; 1: event (under threshold) detected"
+        },
+        {
+          "bits": "3",
+          "name": "YH",
+          "description": "Y-axis high event (over threshold). Default value: 0",
+          "values": "0: event not detected; 1: event (over-threshold) detected"
+        },
+        {
+          "bits": "2",
+          "name": "YL",
+          "description": "Y-axis low event (under threshold). Default value: 0",
+          "values": "0: event not detected; 1: event (under threshold) detected"
+        },
+        {
+          "bits": "1",
+          "name": "XH",
+          "description": "X-axis high event (over threshold). Default value: 0",
+          "values": "0: event not detected; 1: event (over threshold) detected"
+        },
+        {
+          "bits": "0",
+          "name": "XL",
+          "description": "X-axis low event (under threshold). Default value: 0",
+          "values": "0: event not detected; 1: event (under threshold) detected"
+        }
+      ]
+    },
+    {
+      "name": "STATUS_REG (primary interface; STATUS_SPIAux on auxiliary SPI)",
+      "address": "0x1E",
+      "reset": "0x00 (read-only; TDA/GDA/XLDA default 0; bits 7:3 reserved=0)",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "6",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "5",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "4",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "3",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "2",
+          "name": "TDA",
+          "description": "Temperature new data available. Default: 0",
+          "values": "0: no set of data is available at temperature sensor output; 1: a new set of data is available at temperature sensor output"
+        },
+        {
+          "bits": "1",
+          "name": "GDA",
+          "description": "Gyroscope new data available. Default value: 0",
+          "values": "0: no set of data available at gyroscope output; 1: a new set of data is available at gyroscope output"
+        },
+        {
+          "bits": "0",
+          "name": "XLDA",
+          "description": "Accelerometer new data available. Default value: 0",
+          "values": "0: no set of data available at accelerometer output; 1: a new set of data is available at accelerometer output"
+        }
+      ]
+    },
+    {
+      "name": "STATUS_SPIAux (auxiliary SPI view of address 1Eh)",
+      "address": "0x1E",
+      "reset": "0x00 (read-only auxiliary-SPI status; bits 7:3 reserved=0)",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "6",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "5",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "4",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "3",
+          "name": "(reserved)",
+          "description": "Reserved (read as 0)",
+          "values": "0"
+        },
+        {
+          "bits": "2",
+          "name": "GYRO_SETTLING",
+          "description": "High when the gyroscope output is in the settling phase",
+          "values": "1: gyroscope output in settling phase"
+        },
+        {
+          "bits": "1",
+          "name": "GDA",
+          "description": "Gyroscope data available (reset when one of the high parts of the output data is read)",
+          "values": "1: gyroscope data available"
+        },
+        {
+          "bits": "0",
+          "name": "XLDA",
+          "description": "Accelerometer data available (reset when one of the high parts of the output data is read)",
+          "values": "1: accelerometer data available"
+        }
+      ]
+    },
+    {
+      "name": "OUT_TEMP_L",
+      "address": "0x20",
+      "reset": "0x00 (read-only output register; low byte of 16-bit temperature, two's complement)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "Temp[7:0]",
+          "description": "Lower byte of temperature sensor output data. With OUT_TEMP_H (21h) forms a 16-bit word in two's complement (Temp[15:0]), sign extended on the MSB.",
+          "values": "two's complement signed"
+        }
+      ]
+    },
+    {
+      "name": "OUT_TEMP_H",
+      "address": "0x21",
+      "reset": "0x00 (read-only output register; high byte of 16-bit temperature, two's complement)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "Temp[15:8]",
+          "description": "Upper byte of temperature sensor output data. With OUT_TEMP_L (20h) forms a 16-bit word Temp[15:0] in two's complement, sign extended on the MSB.",
+          "values": "two's complement signed"
+        }
+      ]
+    },
+    {
+      "name": "OUTX_L_G",
+      "address": "0x22",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[7:0]",
+          "description": "Pitch axis (X) angular rate value, LSbyte. Full 16-bit value D[15:0] is in two's complement; depends on the interface used. SPI1/I2C: gyro GP chain pitch axis output. SPI2: gyro OIS chain pitch axis output."
+        }
+      ]
+    },
+    {
+      "name": "OUTX_H_G",
+      "address": "0x23",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[15:8]",
+          "description": "Pitch axis (X) angular rate value, MSbyte. Full 16-bit value D[15:0] is in two's complement; depends on the interface used. SPI1/I2C: gyro GP chain pitch axis output. SPI2: gyro OIS chain pitch axis output."
+        }
+      ]
+    },
+    {
+      "name": "OUTY_L_G",
+      "address": "0x24",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[7:0]",
+          "description": "Roll axis (Y) angular rate value, LSbyte. Full 16-bit value D[15:0] is in two's complement; depends on the interface used. SPI1/I2C: gyro GP chain roll axis output. SPI2: gyro OIS chain roll axis output."
+        }
+      ]
+    },
+    {
+      "name": "OUTY_H_G",
+      "address": "0x25",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[15:8]",
+          "description": "Roll axis (Y) angular rate value, MSbyte. Full 16-bit value D[15:0] is in two's complement; depends on the interface used. SPI1/I2C: gyro GP chain roll axis output. SPI2: gyro OIS chain roll axis output."
+        }
+      ]
+    },
+    {
+      "name": "OUTZ_L_G",
+      "address": "0x26",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[7:0]",
+          "description": "Yaw axis (Z) angular rate value, LSbyte. Full 16-bit value D[15:0] is in two's complement; depends on the interface used. SPI1/I2C: gyro GP chain yaw axis output. SPI2: gyro OIS chain yaw axis output."
+        }
+      ]
+    },
+    {
+      "name": "OUTZ_H_G",
+      "address": "0x27",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[15:8]",
+          "description": "Yaw axis (Z) angular rate value, MSbyte. Full 16-bit value D[15:0] is in two's complement; depends on the interface used. SPI1/I2C: gyro GP chain yaw axis output. SPI2: gyro OIS chain yaw axis output."
+        }
+      ]
+    },
+    {
+      "name": "OUTX_L_XL",
+      "address": "0x28",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[7:0]",
+          "description": "X-axis linear acceleration value, LSbyte. 16-bit value in two's complement. Accelerometer data can also be read from AUX SPI @6.6 kHz."
+        }
+      ]
+    },
+    {
+      "name": "OUTX_H_XL",
+      "address": "0x29",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[15:8]",
+          "description": "X-axis linear acceleration value, MSbyte. 16-bit value in two's complement. Accelerometer data can also be read from AUX SPI @6.6 kHz."
+        }
+      ]
+    },
+    {
+      "name": "OUTY_L_XL",
+      "address": "0x2A",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[7:0]",
+          "description": "Y-axis linear acceleration value, LSbyte. 16-bit value in two's complement. Accelerometer data can also be read from AUX SPI @6.6 kHz."
+        }
+      ]
+    },
+    {
+      "name": "OUTY_H_XL",
+      "address": "0x2B",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[15:8]",
+          "description": "Y-axis linear acceleration value, MSbyte. 16-bit value in two's complement. Accelerometer data can also be read from AUX SPI @6.6 kHz."
+        }
+      ]
+    },
+    {
+      "name": "OUTZ_L_XL",
+      "address": "0x2C",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[7:0]",
+          "description": "Z-axis linear acceleration value, LSbyte. 16-bit value in two's complement. Accelerometer data can also be read from AUX SPI @6.6 kHz."
+        }
+      ]
+    },
+    {
+      "name": "OUTZ_H_XL",
+      "address": "0x2D",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[15:8]",
+          "description": "Z-axis linear acceleration value, MSbyte. 16-bit value in two's complement. Accelerometer data can also be read from AUX SPI @6.6 kHz."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB1_REG",
+      "address": "0x2E",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub1_[7:0]",
+          "description": "First byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB2_REG",
+      "address": "0x2F",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub2_[7:0]",
+          "description": "Second byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB3_REG",
+      "address": "0x30",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub3_[7:0]",
+          "description": "Third byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB4_REG",
+      "address": "0x31",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub4_[7:0]",
+          "description": "Fourth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB5_REG",
+      "address": "0x32",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub5_[7:0]",
+          "description": "Fifth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB6_REG",
+      "address": "0x33",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub6_[7:0]",
+          "description": "Sixth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB7_REG",
+      "address": "0x34",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub7_[7:0]",
+          "description": "Seventh byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB8_REG",
+      "address": "0x35",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub8_[7:0]",
+          "description": "Eighth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB9_REG",
+      "address": "0x36",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub9_[7:0]",
+          "description": "Ninth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB10_REG",
+      "address": "0x37",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub10_[7:0]",
+          "description": "Tenth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB11_REG",
+      "address": "0x38",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub11_[7:0]",
+          "description": "Eleventh byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB12_REG",
+      "address": "0x39",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub12[7:0]",
+          "description": "Twelfth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_STATUS1",
+      "address": "0x3A",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "DIFF_FIFO_[7:0]",
+          "description": "Number of unread words (16-bit axes) stored in FIFO. Lower 8 bits of the DIFF_FIFO count (full count is DIFF_FIFO[10:0], upper bits in FIFO_STATUS2). For proper reading, set BDU in CTRL3_C (12h) to 1."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_STATUS2",
+      "address": "0x3B",
+      "reset": "0x00 (defaults of status flags = 0)",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "WaterM",
+          "description": "FIFO watermark status. Watermark set via FTH_[10:0] in FIFO_CTRL1 (06h) / FIFO_CTRL2 (07h). Default value: 0.",
+          "values": "0: FIFO filling lower than watermark level; 1: FIFO filling equal to or higher than watermark level"
+        },
+        {
+          "bits": "6",
+          "name": "OVER_RUN",
+          "description": "FIFO overrun status. Default value: 0.",
+          "values": "0: FIFO not completely filled; 1: FIFO completely filled"
+        },
+        {
+          "bits": "5",
+          "name": "FIFO_FULL_SMART",
+          "description": "Smart FIFO full status. Default value: 0.",
+          "values": "0: FIFO not full; 1: FIFO will be full at the next ODR"
+        },
+        {
+          "bits": "4",
+          "name": "FIFO_EMPTY",
+          "description": "FIFO empty bit. Default value: 0.",
+          "values": "0: FIFO contains data; 1: FIFO is empty"
+        },
+        {
+          "bits": "3",
+          "name": "(reserved)",
+          "description": "Bit reads 0 (fixed)."
+        },
+        {
+          "bits": "2:0",
+          "name": "DIFF_FIFO_[10:8]",
+          "description": "Number of unread words (16-bit axes) stored in FIFO. Upper 3 bits of the DIFF_FIFO count; for the complete number of unread samples consider DIFF_FIFO[7:0] in FIFO_STATUS1 (3Ah)."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_STATUS3",
+      "address": "0x3C",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "FIFO_PATTERN_[7:0]",
+          "description": "Word of recursive pattern read at the next reading (lower 8 bits). Full pattern is FIFO_PATTERN[9:0], upper bits in FIFO_STATUS4. For proper reading, set BDU in CTRL3_C (12h) to 1."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_STATUS4",
+      "address": "0x3D",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:2",
+          "name": "(reserved)",
+          "description": "Bits read 0 (fixed)."
+        },
+        {
+          "bits": "1:0",
+          "name": "FIFO_PATTERN_[9:8]",
+          "description": "Word of recursive pattern read at the next reading (upper 2 bits). For the complete pattern consider FIFO_PATTERN[7:0] in FIFO_STATUS3 (3Ch). For proper reading, set BDU in CTRL3_C (12h) to 1."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_DATA_OUT_L",
+      "address": "0x3E",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "DATA_OUT_FIFO_L_[7:0]",
+          "description": "FIFO data output (first byte / low byte). For proper reading, set BDU in CTRL3_C (12h) to 1."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_DATA_OUT_H",
+      "address": "0x3F",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "DATA_OUT_FIFO_H_[7:0]",
+          "description": "FIFO data output (second byte / high byte). For proper reading, set BDU in CTRL3_C (12h) to 1."
+        }
+      ]
+    },
+    {
+      "name": "TIMESTAMP0_REG",
+      "address": "0x40",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "TIMESTAMP0_[7:0]",
+          "description": "TIMESTAMP first (least significant) byte data output. The timestamp value is a 24-bit word; its bit resolution is defined by the value set in WAKE_UP_DUR (5Ch)."
+        }
+      ]
+    },
+    {
+      "name": "TIMESTAMP1_REG",
+      "address": "0x41",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "TIMESTAMP1_[7:0]",
+          "description": "TIMESTAMP second byte data output. The timestamp value is a 24-bit word; its bit resolution is defined by the value set in WAKE_UP_DUR (5Ch)."
+        }
+      ]
+    },
+    {
+      "name": "TIMESTAMP2_REG",
+      "address": "0x42",
+      "reset": "Output (no fixed reset value); write AAh to reset the timer",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "TIMESTAMP2_[7:0]",
+          "description": "TIMESTAMP third (most significant) byte data output (r/w). The timestamp value is a 24-bit word; its bit resolution is defined by the value set in WAKE_UP_DUR (5Ch). To reset the timer, the AAh value has to be stored in this register."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB13_REG",
+      "address": "0x4D",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub13_[7:0]",
+          "description": "Thirteenth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB14_REG",
+      "address": "0x4E",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub14_[7:0]",
+          "description": "Fourteenth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB15_REG",
+      "address": "0x4F",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub15_[7:0]",
+          "description": "Fifteenth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB16_REG",
+      "address": "0x50",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub16_[7:0]",
+          "description": "Sixteenth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB17_REG",
+      "address": "0x51",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub17_[7:0]",
+          "description": "Seventeenth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB18_REG",
+      "address": "0x52",
+      "reset": "Output (no fixed reset value)",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "SHub18_[7:0]",
+          "description": "Eighteenth byte associated to external sensors. Content is consistent with the SLAVEx_CONFIG number of read operation configurations (for external sensors from x=0 to x=3)."
+        }
+      ]
+    },
+    {
+      "name": "FUNC_SRC1",
+      "address": "0x53",
+      "reset": "0x00 (status flags default = 0)",
+      "fields": [
+        {
+          "bits": "7:6",
+          "name": "(reserved)",
+          "description": "Bits read 0 (fixed)."
+        },
+        {
+          "bits": "5",
+          "name": "TILT_IA",
+          "description": "Tilt event detection status. Default value: 0.",
+          "values": "0: tilt event not detected; 1: tilt event detected"
+        },
+        {
+          "bits": "4:3",
+          "name": "(reserved)",
+          "description": "Bits read 0 (fixed)."
+        },
+        {
+          "bits": "2",
+          "name": "HI_FAIL",
+          "description": "Fail in hard/soft-ironing algorithm."
+        },
+        {
+          "bits": "1",
+          "name": "SI_END_OP",
+          "description": "Hard/soft-iron calculation status. Default value: 0.",
+          "values": "0: hard/soft-iron calculation not concluded; 1: hard/soft-iron calculation concluded"
+        },
+        {
+          "bits": "0",
+          "name": "SENSORHUB_END_OP",
+          "description": "Sensor hub communication status. Default value: 0.",
+          "values": "0: sensor hub communication not concluded; 1: sensor hub communication concluded"
+        }
+      ]
+    },
+    {
+      "name": "FUNC_SRC2",
+      "address": "0x54",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "0",
+          "description": "Reserved (read as 0)"
+        },
+        {
+          "bits": "6",
+          "name": "SLAVE3_NACK",
+          "description": "Set to 1 if Not-acknowledge occurs on slave 3 communication. Default 0"
+        },
+        {
+          "bits": "5",
+          "name": "SLAVE2_NACK",
+          "description": "Set to 1 if Not-acknowledge occurs on slave 2 communication. Default 0"
+        },
+        {
+          "bits": "4",
+          "name": "SLAVE1_NACK",
+          "description": "Set to 1 if Not-acknowledge occurs on slave 1 communication. Default 0"
+        },
+        {
+          "bits": "3",
+          "name": "SLAVE0_NACK",
+          "description": "Set to 1 if Not-acknowledge occurs on slave 0 communication. Default 0"
+        },
+        {
+          "bits": "2",
+          "name": "0",
+          "description": "Reserved (read as 0)"
+        },
+        {
+          "bits": "1",
+          "name": "0",
+          "description": "Reserved (read as 0)"
+        },
+        {
+          "bits": "0",
+          "name": "0",
+          "description": "Reserved (read as 0)"
+        }
+      ]
+    },
+    {
+      "name": "TAP_CFG",
+      "address": "0x58",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "INTERRUPTS_ENABLE",
+          "description": "Enable basic interrupts (6D/4D, free-fall, wake-up, tap, inactivity). Default 0",
+          "values": "0: interrupt disabled; 1: interrupt enabled"
+        },
+        {
+          "bits": "6:5",
+          "name": "INACT_EN",
+          "description": "Enable inactivity function. Default 00",
+          "values": "00: disabled; 01: accel ODR to 12.5 Hz (low-power), gyro unchanged; 10: accel ODR to 12.5 Hz (low-power), gyro to sleep mode; 11: accel ODR to 12.5 Hz (low-power), gyro to power-down mode"
+        },
+        {
+          "bits": "4",
+          "name": "SLOPE_FDS",
+          "description": "HPF or SLOPE filter selection on wake-up and Activity/Inactivity functions (refer to Figure 9). Default 0",
+          "values": "0: SLOPE filter applied; 1: HPF applied"
+        },
+        {
+          "bits": "3",
+          "name": "TAP_X_EN",
+          "description": "Enable X direction in tap recognition. Default 0",
+          "values": "0: X direction disabled; 1: X direction enabled"
+        },
+        {
+          "bits": "2",
+          "name": "TAP_Y_EN",
+          "description": "Enable Y direction in tap recognition. Default 0",
+          "values": "0: Y direction disabled; 1: Y direction enabled"
+        },
+        {
+          "bits": "1",
+          "name": "TAP_Z_EN",
+          "description": "Enable Z direction in tap recognition. Default 0",
+          "values": "0: Z direction disabled; 1: Z direction enabled"
+        },
+        {
+          "bits": "0",
+          "name": "LIR",
+          "description": "Latched Interrupt. Default 0",
+          "values": "0: interrupt request not latched; 1: interrupt request latched"
+        }
+      ]
+    },
+    {
+      "name": "TAP_THS_6D",
+      "address": "0x59",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "D4D_EN",
+          "description": "4D orientation detection enable; Z-axis position detection is disabled. Default 0",
+          "values": "0: enabled; 1: disabled"
+        },
+        {
+          "bits": "6:5",
+          "name": "SIXD_THS",
+          "description": "Threshold for 4D/6D function (portrait/landscape angle threshold). Default 00",
+          "values": "00: 80 deg; 01: 70 deg; 10: 60 deg; 11: 50 deg"
+        },
+        {
+          "bits": "4:0",
+          "name": "TAP_THS",
+          "description": "Threshold for tap recognition. Default 00000. 1 LSb = FS_XL/2^5"
+        }
+      ]
+    },
+    {
+      "name": "INT_DUR2",
+      "address": "0x5A",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:4",
+          "name": "DUR",
+          "description": "Duration of maximum time gap for double-tap recognition. Default 0000. With double-tap enabled this is the max time between two consecutive detected taps to determine a double tap; default 0000 = 16*ODR_XL time, otherwise 1 LSB = 32*ODR_XL time"
+        },
+        {
+          "bits": "3:2",
+          "name": "QUIET",
+          "description": "Expected quiet time after a tap detection (no overthreshold event allowed). Default 00; default 00 = 2*ODR_XL time, otherwise 1 LSB = 4*ODR_XL time"
+        },
+        {
+          "bits": "1:0",
+          "name": "SHOCK",
+          "description": "Maximum duration of overthreshold event to be recognized as a tap. Default 00; default 00 = 4*ODR_XL time, otherwise 1 LSB = 8*ODR_XL time"
+        }
+      ]
+    },
+    {
+      "name": "WAKE_UP_THS",
+      "address": "0x5B",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "SINGLE_DOUBLE_TAP",
+          "description": "Single/double-tap event enable. Default 0",
+          "values": "0: only single-tap event enabled; 1: both single and double-tap events enabled"
+        },
+        {
+          "bits": "6",
+          "name": "0",
+          "description": "Reserved (read as 0)"
+        },
+        {
+          "bits": "5:0",
+          "name": "WK_THS",
+          "description": "Threshold for wakeup. Default 000000. 1 LSb = FS_XL/2^6"
+        }
+      ]
+    },
+    {
+      "name": "WAKE_UP_DUR",
+      "address": "0x5C",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "FF_DUR5",
+          "description": "Free-fall duration event, MSB. Default 0. Complete free-fall duration configured together with FF_DUR[4:0] in FREE_FALL (5Dh). 1 LSB = 1 ODR_time"
+        },
+        {
+          "bits": "6:5",
+          "name": "WAKE_DUR",
+          "description": "Wake up duration event. Default 00. 1 LSB = 1 ODR_time"
+        },
+        {
+          "bits": "4",
+          "name": "TIMER_HR",
+          "description": "Timestamp register resolution setting (affects TIMESTAMP0/1/2_REG 40h-42h). Default 0",
+          "values": "0: 1 LSB = 6.4 ms; 1: 1 LSB = 25 us"
+        },
+        {
+          "bits": "3:0",
+          "name": "SLEEP_DUR",
+          "description": "Duration to go in sleep mode. Default 0000 (= 16 ODR). 1 LSB = 512 ODR"
+        }
+      ]
+    },
+    {
+      "name": "FREE_FALL",
+      "address": "0x5D",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:3",
+          "name": "FF_DUR",
+          "description": "Free-fall duration event, bits [4:0]. Default 0. Complete free-fall duration configured together with FF_DUR5 in WAKE_UP_DUR (5Ch)"
+        },
+        {
+          "bits": "2:0",
+          "name": "FF_THS",
+          "description": "Free-fall threshold setting. Default 000",
+          "values": "000: 156 mg; 001: 219 mg; 010: 250 mg; 011: 312 mg; 100: 344 mg; 101: 406 mg; 110: 469 mg; 111: 500 mg"
+        }
+      ]
+    },
+    {
+      "name": "MD1_CFG",
+      "address": "0x5E",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "INT1_INACT_STATE",
+          "description": "Routing on INT1 of inactivity mode. Default 0",
+          "values": "0: inactivity routing on INT1 disabled; 1: enabled"
+        },
+        {
+          "bits": "6",
+          "name": "INT1_SINGLE_TAP",
+          "description": "Single-tap recognition routing on INT1. Default 0",
+          "values": "0: single-tap event routing on INT1 disabled; 1: enabled"
+        },
+        {
+          "bits": "5",
+          "name": "INT1_WU",
+          "description": "Routing of wakeup event on INT1. Default 0",
+          "values": "0: wakeup event routing on INT1 disabled; 1: enabled"
+        },
+        {
+          "bits": "4",
+          "name": "INT1_FF",
+          "description": "Routing of free-fall event on INT1. Default 0",
+          "values": "0: free-fall event routing on INT1 disabled; 1: enabled"
+        },
+        {
+          "bits": "3",
+          "name": "INT1_DOUBLE_TAP",
+          "description": "Routing of double-tap event on INT1. Default 0",
+          "values": "0: double-tap event routing on INT1 disabled; 1: enabled"
+        },
+        {
+          "bits": "2",
+          "name": "INT1_6D",
+          "description": "Routing of 6D event on INT1. Default 0",
+          "values": "0: 6D event routing on INT1 disabled; 1: enabled"
+        },
+        {
+          "bits": "1",
+          "name": "INT1_TILT",
+          "description": "Routing of tilt event on INT1. Default 0",
+          "values": "0: tilt event routing on INT1 disabled; 1: enabled"
+        },
+        {
+          "bits": "0",
+          "name": "0",
+          "description": "Reserved (read as 0)"
+        }
+      ]
+    },
+    {
+      "name": "MD2_CFG",
+      "address": "0x5F",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "INT2_INACT_STATE",
+          "description": "Routing on INT2 of inactivity mode. Default 0",
+          "values": "0: inactivity routing on INT2 disabled; 1: enabled"
+        },
+        {
+          "bits": "6",
+          "name": "INT2_SINGLE_TAP",
+          "description": "Single-tap recognition routing on INT2. Default 0",
+          "values": "0: single-tap event routing on INT2 disabled; 1: enabled"
+        },
+        {
+          "bits": "5",
+          "name": "INT2_WU",
+          "description": "Routing of wakeup event on INT2. Default 0",
+          "values": "0: wakeup event routing on INT2 disabled; 1: enabled"
+        },
+        {
+          "bits": "4",
+          "name": "INT2_FF",
+          "description": "Routing of free-fall event on INT2. Default 0",
+          "values": "0: free-fall event routing on INT2 disabled; 1: enabled"
+        },
+        {
+          "bits": "3",
+          "name": "INT2_DOUBLE_TAP",
+          "description": "Routing of double-tap event on INT2. Default 0",
+          "values": "0: double-tap event routing on INT2 disabled; 1: enabled"
+        },
+        {
+          "bits": "2",
+          "name": "INT2_6D",
+          "description": "Routing of 6D event on INT2. Default 0",
+          "values": "0: 6D event routing on INT2 disabled; 1: enabled"
+        },
+        {
+          "bits": "1",
+          "name": "INT2_TILT",
+          "description": "Routing of tilt event on INT2. Default 0",
+          "values": "0: tilt event routing on INT2 disabled; 1: enabled"
+        },
+        {
+          "bits": "0",
+          "name": "INT2_IRON",
+          "description": "Routing of soft-iron/hard-iron algorithm end event on INT2. Default 0",
+          "values": "0: soft-iron/hard-iron algorithm end event routing on INT2 disabled; 1: enabled"
+        }
+      ]
+    },
+    {
+      "name": "MASTER_CMD_CODE",
+      "address": "0x60",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "MASTER_CMD_CODE",
+          "description": "Master command code used for stamping for sensor sync. Default 0"
+        }
+      ]
+    },
+    {
+      "name": "SENS_SYNC_SPI_ERROR_CODE",
+      "address": "0x61",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "ERROR_CODE",
+          "description": "Error code used for sensor synchronization. Default 0"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_X_L",
+      "address": "0x66",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[7:0]",
+          "description": "X-axis external magnetometer raw value (LSbyte). Read-only"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_X_H",
+      "address": "0x67",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[15:8]",
+          "description": "X-axis external magnetometer raw value (MSbyte). Read-only"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_Y_L",
+      "address": "0x68",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[7:0]",
+          "description": "Y-axis external magnetometer raw value (LSbyte). Read-only"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_Y_H",
+      "address": "0x69",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[15:8]",
+          "description": "Y-axis external magnetometer raw value (MSbyte). Read-only"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_Z_L",
+      "address": "0x6A",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[7:0]",
+          "description": "Z-axis external magnetometer raw value (LSbyte). Read-only"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_Z_H",
+      "address": "0x6B",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "D[15:8]",
+          "description": "Z-axis external magnetometer raw value (MSbyte). Read-only"
+        }
+      ]
+    },
+    {
+      "name": "INT_OIS",
+      "address": "0x6F",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "INT2_DRDY_OIS",
+          "description": "Enables the OIS chain DRDY on the INT2 pad. This setting has priority over all other INT2 settings. (Primary interface read-only; only Aux SPI can write)"
+        },
+        {
+          "bits": "6",
+          "name": "LVL2_OIS",
+          "description": "Enables level-sensitive latched mode on the OIS chain. Default 0"
+        },
+        {
+          "bits": "5",
+          "name": "-",
+          "description": "Reserved"
+        },
+        {
+          "bits": "4",
+          "name": "-",
+          "description": "Reserved"
+        },
+        {
+          "bits": "3",
+          "name": "-",
+          "description": "Reserved"
+        },
+        {
+          "bits": "2",
+          "name": "-",
+          "description": "Reserved"
+        },
+        {
+          "bits": "1",
+          "name": "-",
+          "description": "Reserved"
+        },
+        {
+          "bits": "0",
+          "name": "-",
+          "description": "Reserved"
+        }
+      ]
+    },
+    {
+      "name": "CTRL1_OIS",
+      "address": "0x70",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "BLE_OIS",
+          "description": "Big/Little Endian data selection. Default 0",
+          "values": "0: output LSbyte at lower register address; 1: output LSbyte at higher register address"
+        },
+        {
+          "bits": "6",
+          "name": "LVL1_OIS",
+          "description": "Enables level-sensitive trigger mode on OIS chain. Default 0"
+        },
+        {
+          "bits": "5",
+          "name": "SIM_OIS",
+          "description": "SPI2 3- or 4-wire mode. Default 0",
+          "values": "0: 4-wire SPI2; 1: 3-wire SPI2"
+        },
+        {
+          "bits": "4",
+          "name": "MODE4_EN",
+          "description": "Enables accelerometer OIS chain if OIS_EN_SPI2 = 1. Default 0",
+          "values": "0: disable; 1: enable"
+        },
+        {
+          "bits": "3:2",
+          "name": "FS[1:0]_G_OIS",
+          "description": "Gyroscope OIS chain full-scale selection",
+          "values": "00: +/-250 dps; 01: +/-500 dps; 10: +/-1000 dps; 11: +/-2000 dps"
+        },
+        {
+          "bits": "1",
+          "name": "FS_125_OIS",
+          "description": "Selects gyroscope OIS chain full scale +/-125 dps",
+          "values": "0: FS selected through FS[1:0]_G_OIS; 1: +/-125 dps"
+        },
+        {
+          "bits": "0",
+          "name": "OIS_EN_SPI2",
+          "description": "Enables OIS chain data processing for gyro in Mode 3 and Mode 4 (mode4_en=1) and accelerometer data in Mode 4 (mode4_en=1). When the OIS chain is enabled, OIS outputs are available through SPI2 in OUTX_L_G(22h)..OUTZ_H_G(27h) and STATUS_REG/STATUS_SPIAux(1Eh), and LPF1 is dedicated to this chain. Note: DEN mode selection uses LVL1_OIS (CTRL1_OIS) and LVL2_OIS (INT_OIS); 10 = level-sensitive trigger, 11 = level-sensitive latched"
+        }
+      ]
+    },
+    {
+      "name": "CTRL2_OIS",
+      "address": "0x71",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "0",
+          "description": "Must be set to 0 for correct operation of the device"
+        },
+        {
+          "bits": "6",
+          "name": "0",
+          "description": "Must be set to 0 for correct operation of the device"
+        },
+        {
+          "bits": "5",
+          "name": "HPM1_OIS",
+          "description": "Gyroscope OIS chain digital HPF cutoff selection, MSB. Default 00 (with HPM0_OIS)",
+          "values": "00: 16 mHz; 01: 65 mHz; 10: 260 mHz; 11: 1.04 Hz"
+        },
+        {
+          "bits": "4",
+          "name": "HPM0_OIS",
+          "description": "Gyroscope OIS chain digital HPF cutoff selection, LSB. Default 00 (with HPM1_OIS)",
+          "values": "00: 16 mHz; 01: 65 mHz; 10: 260 mHz; 11: 1.04 Hz"
+        },
+        {
+          "bits": "3",
+          "name": "0",
+          "description": "Must be set to 0 for correct operation of the device"
+        },
+        {
+          "bits": "2",
+          "name": "FTYPE_1_OIS",
+          "description": "Gyroscope digital LPF1 filter bandwidth selection, MSB (with FTYPE_0_OIS). At ODR=6.6 kHz: 00=351 Hz/7deg, 01=237 Hz/9deg, 10=173 Hz/11deg, 11=937 Hz/5deg (phase delay @20 Hz)"
+        },
+        {
+          "bits": "1",
+          "name": "FTYPE_0_OIS",
+          "description": "Gyroscope digital LPF1 filter bandwidth selection, LSB (with FTYPE_1_OIS). At ODR=6.6 kHz: 00=351 Hz/7deg, 01=237 Hz/9deg, 10=173 Hz/11deg, 11=937 Hz/5deg (phase delay @20 Hz)"
+        },
+        {
+          "bits": "0",
+          "name": "HP_EN_OIS",
+          "description": "Enables gyroscope OIS chain HPF. Available on the OIS chain only if HP_EN_G in CTRL7_G (16h) is set to 0. HP_EN_OIS selects HPF on the auxiliary SPI chain only if HPF is not already used in the primary interface"
+        }
+      ]
+    },
+    {
+      "name": "CTRL3_OIS",
+      "address": "0x72",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7",
+          "name": "DEN_LH_OIS",
+          "description": "Polarity of DEN signal on OIS chain",
+          "values": "0: DEN pin active-low; 1: DEN pin active-high"
+        },
+        {
+          "bits": "6:5",
+          "name": "FS[1:0]_XL_OIS",
+          "description": "Accelerometer OIS channel full-scale selection. Default 00. These bits act only when the accel GP chain is in power-down, otherwise the accel FS is selected from the GP side (but readable also from the OIS side)",
+          "values": "00: +/-2 g; 01: +/-16 g; 10: +/-4 g; 11: +/-8 g"
+        },
+        {
+          "bits": "4:3",
+          "name": "FILTER_XL_CONF_OIS[1:0]",
+          "description": "Accelerometer OIS channel bandwidth selection. ODR_GP=0 / ODR_GP>=1600 Hz: 00=140 Hz/9.39deg, 01=68.2 Hz/17.6deg, 10=636 Hz/2.96deg, 11=295 Hz/5.12deg. ODR_GP<=800 Hz: 00=128 Hz/11.5deg, 01=66.5 Hz/19.7deg, 10=329 Hz/5.08deg, 11=222 Hz/7.23deg (phase delay @20 Hz)"
+        },
+        {
+          "bits": "2:1",
+          "name": "ST[1:0]_OIS",
+          "description": "Gyroscope OIS chain self-test selection (output variation per Table 220 when self-test enabled and ST_OIS_CLAMPDIS=1). Default 00",
+          "values": "00: Normal mode; 01: Positive sign self-test; 10: Normal mode; 11: Negative sign self-test"
+        },
+        {
+          "bits": "0",
+          "name": "ST_OIS_CLAMPDIS",
+          "description": "Gyro OIS chain clamp disable",
+          "values": "0: all gyro OIS chain outputs = 8000h during self-test applied from primary interface; 1: OIS chain self-test outputs as in Table 220 if self-test applied from primary or auxiliary interfaces"
+        }
+      ]
+    },
+    {
+      "name": "X_OFS_USR",
+      "address": "0x73",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "X_OFS_USR[7:0]",
+          "description": "Accelerometer X-axis user offset correction expressed in two's complement; internally added to the X-axis acceleration. Weight depends on CTRL6_C(4) bit (USR_OFF_W). Value must be in range [-127, 127]"
+        }
+      ]
+    },
+    {
+      "name": "Y_OFS_USR",
+      "address": "0x74",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "Y_OFS_USR[7:0]",
+          "description": "Accelerometer Y-axis user offset correction expressed in two's complement; internally added to the Y-axis acceleration. Weight depends on CTRL6_C(4) bit (USR_OFF_W). Value must be in range [-127, 127]"
+        }
+      ]
+    },
+    {
+      "name": "Z_OFS_USR",
+      "address": "0x75",
+      "reset": "0x00",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "Z_OFS_USR[7:0]",
+          "description": "Accelerometer Z-axis user offset correction expressed in two's complement; internally subtracted from the Z-axis acceleration. Weight depends on CTRL6_C(4) bit (USR_OFF_W). Value must be in range [-127, 127]"
+        }
+      ]
+    }
+  ],
+  "detailCount": 94
+}
