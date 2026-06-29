@@ -98,6 +98,108 @@ pub fn panel_angles(tel: Option<&Telemetry>, theme: &Theme) -> Vec<Line<'static>
     }
 }
 
+// ── incv3 Modbus panel ──────────────────────────────────────────────────────────
+
+/// Multi-line body for the incv3 Modbus dashboard (mode/angles/raw G/temp/version/UUID/status).
+pub fn panel_incv3(st: &crate::modbus_app::ModbusState, theme: &Theme) -> Vec<Line<'static>> {
+    use crate::modbus_app::{boot_status_flags, uuid_hex, DeviceMode};
+    let mut body: Vec<Line> = Vec::new();
+
+    // header: connection + detected mode + version
+    let conn = if st.connected { "\u{25cf} connected" } else { "\u{25cb} disconnected" };
+    let mode_style = match st.mode {
+        DeviceMode::App => theme.ok_style(),
+        DeviceMode::Boot => theme.warn_style(),
+        DeviceMode::Unknown => theme.dim_style(),
+    };
+    body.push(Line::from(vec![
+        Span::styled(format!(" {conn}   "), theme.dim_style()),
+        Span::styled("режим ", theme.dim_style()),
+        Span::styled(st.mode.label().to_string(), mode_style),
+        Span::styled(format!("   id={}   polls={}", st.dev_id, st.polls), theme.dim_style()),
+    ]));
+    let ver = st
+        .version
+        .map(|v| format!("0x{v:04X}"))
+        .unwrap_or_else(|| DASH.to_string());
+    let hw = st.hwver.map(|v| format!("0x{v:04X}")).unwrap_or_else(|| DASH.to_string());
+    body.push(Line::from(vec![
+        Span::styled(" version ".to_string(), theme.dim_style()),
+        Span::styled(ver, theme.value_style()),
+        Span::styled("   hwver ".to_string(), theme.dim_style()),
+        Span::styled(hw, theme.value_style()),
+    ]));
+
+    body.push(Line::from(""));
+
+    // angles (prefer 0.01° precision; fall back to whole-degree registers)
+    let angle_line = |label: &str, vals: Option<[f32; 3]>| -> Line<'static> {
+        match vals {
+            Some([x, y, z]) => Line::from(vec![
+                Span::styled(format!(" {label} "), theme.dim_style()),
+                Span::styled(format!("X{x:+7.2}\u{b0}  "), style_fg(theme.accel)),
+                Span::styled(format!("Y{y:+7.2}\u{b0}  "), style_fg(theme.accel)),
+                Span::styled(format!("Z{z:+7.2}\u{b0}"), style_fg(theme.accel)),
+            ]),
+            None => Line::from(Span::styled(format!(" {label} {DASH}"), theme.dim_style())),
+        }
+    };
+    body.push(angle_line("угол ", st.angles_deg_f()));
+    if let Some([x, y, z]) = st.angle_deg {
+        body.push(Line::from(vec![
+            Span::styled(" целые ".to_string(), theme.dim_style()),
+            Span::styled(format!("X{x:+5}\u{b0}    Y{y:+5}\u{b0}    Z{z:+5}\u{b0}"), theme.dim_style()),
+        ]));
+    }
+
+    // temperature
+    let temp = st
+        .temp
+        .map(|t| format!("{t}"))
+        .unwrap_or_else(|| DASH.to_string());
+    body.push(Line::from(vec![
+        Span::styled(" temp ".to_string(), theme.dim_style()),
+        Span::styled(temp, style_fg(theme.temp)),
+        Span::styled("  (reg 0x08)".to_string(), theme.dim_style()),
+    ]));
+
+    // raw G + T
+    match st.raw_g {
+        Some([gx, gy, gz, t]) => body.push(Line::from(vec![
+            Span::styled(" raw  ".to_string(), theme.dim_style()),
+            Span::styled(
+                format!("Gx{gx:+7}  Gy{gy:+7}  Gz{gz:+7}  T{t:+6}"),
+                style_fg(theme.gyro),
+            ),
+        ])),
+        None => body.push(Line::from(Span::styled(format!(" raw  {DASH}"), theme.dim_style()))),
+    }
+
+    // boot status (only meaningful in BOOT)
+    if st.mode == DeviceMode::Boot {
+        let s = st
+            .boot_status
+            .map(boot_status_flags)
+            .unwrap_or_else(|| DASH.to_string());
+        body.push(Line::from(vec![
+            Span::styled(" status ".to_string(), theme.dim_style()),
+            Span::styled(s, theme.value_style()),
+        ]));
+    }
+
+    // UUID
+    body.push(Line::from(vec![
+        Span::styled(" uuid ".to_string(), theme.dim_style()),
+        Span::styled(uuid_hex(&st.uuid), theme.dim_style()),
+    ]));
+
+    if let Some(note) = &st.last_note {
+        body.push(Line::from(Span::styled(format!(" ! {note}"), theme.err_style())));
+    }
+
+    body
+}
+
 pub fn fmt_reg(addr: u8, value: u8, name: &str, changed: bool, theme: &Theme) -> Line<'static> {
     let mut spans = vec![
         Span::styled(format!("0x{addr:02X}="), theme.dim_style()),

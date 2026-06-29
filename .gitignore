@@ -19,3 +19,6 @@
 .idea/
 *.swp
 *~
+
+# incv3 firmware CMake build dir
+/incv3/build/

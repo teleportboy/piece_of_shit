@@ -1,0 +1,12 @@
+si SWD
+speed 4000
+device LPC824M201
+connect
+r
+h
+erase
+loadbin build/boot/incv3_boot.bin 0x0000
+loadbin build/app/incv3_app.bin 0x2400
+r
+go
+exit

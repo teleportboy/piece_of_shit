@@ -7,10 +7,13 @@ edition = "2021"
 ratatui = "0.29"
 crossterm = "0.28"
 anyhow = "1"
-serialport = { version = "4", optional = true }
+# default-features=false drops the `libudev`-backed port enumeration (we open a
+# device by path, so we don't need it) — that avoids the libudev-dev/pkg-config
+# build dependency on minimal Linux hosts.
+serialport = { version = "4", optional = true, default-features = false }
 
 [features]
-default = []
+default = ["serial"]
 serial = ["dep:serialport"]
 
 [[bin]]

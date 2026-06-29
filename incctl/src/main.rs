@@ -1,5 +1,8 @@
 mod app;
 mod catalog;
+mod modbus;
+mod modbus_app;
+mod modbus_runner;
 mod proto;
 mod state;
 mod transport;
@@ -14,8 +17,16 @@ pub enum Args {
     Serial { dev: String, baud: u32 },
 }
 
-/// Parse argv (without the program name).
-/// `--tcp host:port` | `--serial /dev/ttyUSB0 115200`
+/// Wire backend: the original text line-protocol, or incv3 Modbus (binary).
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+pub enum Proto {
+    Text,
+    Modbus,
+}
+
+/// Parse argv (without the program name). The connection selector comes first:
+///   `--tcp host:port` | `--serial /dev/ttyUSB0 115200`
+/// `--proto`/`--id` are parsed separately by `parse_opts` (they may appear anywhere).
 pub fn parse_args(args: Vec<String>) -> Result<Args> {
     let mut it = args.into_iter();
     match it.next().as_deref() {
@@ -34,8 +45,40 @@ pub fn parse_args(args: Vec<String>) -> Result<Args> {
                 .parse()?;
             Ok(Args::Serial { dev, baud })
         }
-        other => bail!("usage: incctl --tcp host:port | --serial dev baud (got {other:?})"),
+        other => bail!("usage: incctl [--proto text|modbus] [--id N] --tcp host:port | --serial dev baud (got {other:?})"),
     }
+}
+
+/// Extract `--proto text|modbus` (default text) and `--id N` (default broadcast)
+/// from anywhere in argv, returning the remaining argv for `parse_args`.
+pub fn parse_opts(argv: &[String]) -> Result<(Proto, u8, Vec<String>)> {
+    let mut proto = Proto::Text;
+    let mut id = modbus_runner::DEFAULT_ID;
+    let mut rest = Vec::new();
+    let mut i = 0;
+    while i < argv.len() {
+        match argv[i].as_str() {
+            "--proto" => {
+                let v = argv.get(i + 1).ok_or_else(|| anyhow::anyhow!("--proto needs text|modbus"))?;
+                proto = match v.as_str() {
+                    "text" => Proto::Text,
+                    "modbus" => Proto::Modbus,
+                    other => bail!("--proto expects text|modbus, got '{other}'"),
+                };
+                i += 2;
+            }
+            "--id" => {
+                let v = argv.get(i + 1).ok_or_else(|| anyhow::anyhow!("--id needs a number"))?;
+                id = v.parse().map_err(|_| anyhow::anyhow!("--id: bad number '{v}'"))?;
+                i += 2;
+            }
+            other => {
+                rest.push(other.to_string());
+                i += 1;
+            }
+        }
+    }
+    Ok((proto, id, rest))
 }
 
 fn make_transport(args: &Args) -> Box<dyn transport::Transport> {
@@ -43,6 +86,16 @@ fn make_transport(args: &Args) -> Box<dyn transport::Transport> {
         Args::Tcp(addr) => Box::new(transport::tcp::TcpTransport::new(addr.clone())),
         Args::Serial { dev, baud } => {
             Box::new(transport::serial::SerialTransport::new(dev.clone(), *baud))
+        }
+    }
+}
+
+/// Byte-framed transport for the Modbus backend (raw bytes, no line mangling).
+fn make_byte_transport(args: &Args) -> Box<dyn transport::Transport> {
+    match args {
+        Args::Tcp(addr) => Box::new(transport::tcp::TcpTransport::new_bytes(addr.clone())),
+        Args::Serial { dev, baud } => {
+            Box::new(transport::serial::SerialTransport::new_bytes(dev.clone(), *baud))
         }
     }
 }
@@ -148,7 +201,38 @@ fn run_probe(args: &Args, cmds: &str) -> Result<()> {
 }
 
 fn main() -> Result<()> {
-    let argv: Vec<String> = std::env::args().skip(1).collect();
+    let mut argv: Vec<String> = std::env::args().skip(1).collect();
+
+    // `--detect` (Modbus): connect, probe BOOT/APP personality, print, exit.
+    let detect_only = argv.iter().any(|a| a == "--detect");
+    argv.retain(|a| a != "--detect");
+
+    // Pull --proto / --id out first; the remainder is the connection selector.
+    let (proto, id, argv) = parse_opts(&argv)?;
+
+    // ── Modbus backend ─────────────────────────────────────────────────────────
+    if proto == Proto::Modbus {
+        // `--flash <path.bin>` (headless): push a new app image to the bootloader.
+        if let Some(pos) = argv.iter().position(|a| a == "--flash") {
+            let path = argv
+                .get(pos + 1)
+                .cloned()
+                .ok_or_else(|| anyhow::anyhow!("--flash needs a path to a .bin image"))?;
+            let mut rest = argv.clone();
+            rest.drain(pos..=pos + 1); // strip "--flash <path>"
+            let args = parse_args(rest)?;
+            let tx = make_byte_transport(&args);
+            return modbus_runner::run_flash(tx, id, &path);
+        }
+        let args = parse_args(argv)?;
+        let tx = make_byte_transport(&args);
+        if detect_only {
+            return modbus_runner::run_detect(tx, id);
+        }
+        return modbus_runner::run_tui(tx, id);
+    }
+
+    // ── Text backend (original) ────────────────────────────────────────────────
     // `--probe "cmd1; cmd2"` runs a headless paced validation and exits.
     if let Some(pos) = argv.iter().position(|a| a == "--probe") {
         let cmds = argv.get(pos + 1).cloned().unwrap_or_default();
@@ -186,5 +270,34 @@ mod tests {
     #[test]
     fn rejects_tcp_without_colon() {
         assert!(parse_args(vec!["--tcp".into(), "nohost".into()]).is_err());
+    }
+
+    fn argv(s: &[&str]) -> Vec<String> {
+        s.iter().map(|x| x.to_string()).collect()
+    }
+
+    #[test]
+    fn parse_opts_defaults_to_text() {
+        let (p, id, rest) = parse_opts(&argv(&["--tcp", "10.11.12.19:20003"])).unwrap();
+        assert_eq!(p, Proto::Text);
+        assert_eq!(id, modbus_runner::DEFAULT_ID);
+        assert_eq!(rest, vec!["--tcp".to_string(), "10.11.12.19:20003".to_string()]);
+    }
+
+    #[test]
+    fn parse_opts_extracts_modbus_and_id() {
+        let (p, id, rest) =
+            parse_opts(&argv(&["--proto", "modbus", "--id", "33", "--tcp", "10.11.12.19:20003"]))
+                .unwrap();
+        assert_eq!(p, Proto::Modbus);
+        assert_eq!(id, 33);
+        // --proto/--id stripped; connection selector remains for parse_args
+        assert_eq!(rest, vec!["--tcp".to_string(), "10.11.12.19:20003".to_string()]);
+        assert_eq!(parse_args(rest).unwrap(), Args::Tcp("10.11.12.19:20003".into()));
+    }
+
+    #[test]
+    fn parse_opts_rejects_bad_proto() {
+        assert!(parse_opts(&argv(&["--proto", "xyz", "--tcp", "h:1"])).is_err());
     }
 }

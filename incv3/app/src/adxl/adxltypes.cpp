@@ -1,0 +1,2 @@
+#include "adxltypes.h"
+
