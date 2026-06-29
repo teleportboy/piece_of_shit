@@ -10,12 +10,14 @@
 
 static int  g_hz   = 0;
 static bool g_raw  = false;
+static bool g_compact = false;
 static uint32_t g_last = 0;
 
 bool telemetryStreamOn(void) { return g_hz > 0; }
 int  telemetryHz(void)       { return g_hz; }
 bool telemetryRaw(void)      { return g_raw; }
-void telemetryStreamSet(int hz, bool raw) { g_hz = hz; g_raw = raw; g_last = 0; }
+bool telemetryCompact(void)  { return g_compact; }
+void telemetryStreamSet(int hz, bool raw, bool compact) { g_hz = hz; g_raw = raw; g_compact = compact; g_last = 0; }
 
 static int16_t rd16(uint8_t lo) {
     uint8_t l = ismRead(lo), h = ismRead(static_cast<uint8_t>(lo + 1));
@@ -56,14 +58,30 @@ static int gScale(void) {
     return fs == 2000 ? 7000 : fs == 1000 ? 3500 : fs == 500 ? 1750 : fs == 125 ? 4375 : 875;
 }
 
-int telBuildLine(char *out, uint32_t ms, bool raw) {
+int telBuildLine(char *out, uint32_t ms, bool raw, bool compact) {
     char *b = out;
-    b = appS(b, "tel ms=");
-    b = appI(b, static_cast<int32_t>(ms));
 
     int16_t t  = rd16(ISM_OUT_TEMP_L);
     int16_t ax = rd16(ISM_OUTX_L_XL), ay = rd16(ISM_OUTY_L_XL), az = rd16(ISM_OUTZ_L_XL);
     int16_t gx = rd16(ISM_OUTX_L_G),  gy = rd16(ISM_OUTY_L_G),  gz = rd16(ISM_OUTZ_L_G);
+
+    if (compact) {
+        // "ms ax ay az gx gy gz t" — сырые int16, пробелы, без префиксов/статуса.
+        // Всегда все 8 полей (гироскоп включён). Хост (incctl) декодирует.
+        b = appI(b, static_cast<int32_t>(ms)); *b++ = ' ';
+        b = appI(b, ax); *b++ = ' ';
+        b = appI(b, ay); *b++ = ' ';
+        b = appI(b, az); *b++ = ' ';
+        b = appI(b, gx); *b++ = ' ';
+        b = appI(b, gy); *b++ = ' ';
+        b = appI(b, gz); *b++ = ' ';
+        b = appI(b, static_cast<int32_t>(t));
+        *b = '\0';
+        return static_cast<int>(b - out);
+    }
+
+    b = appS(b, "tel ms=");
+    b = appI(b, static_cast<int32_t>(ms));
 
     int32_t xlOdr = 0, gOdr = 0;
     paramGet("xl.odr", &xlOdr);
@@ -128,6 +146,6 @@ void telemetryPoll(uint32_t now_ms, ProtoEmit emit) {
     if (g_last != 0 && (now_ms - g_last) < period) return;
     g_last = now_ms;
     char line[160];
-    telBuildLine(line, now_ms, g_raw);
+    telBuildLine(line, now_ms, g_raw, g_compact);
     emit(line);
 }

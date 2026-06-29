@@ -207,10 +207,12 @@ static void hStream(int argc, char **argv, ProtoEmit emit) {
         emit("ok stream=off");
         return;
     }
-    int hz = 20; bool raw = false;
-    for (int i = 2; i < argc; i++) {
-        if (argv[i][0] == 'r' && argv[i][1] == 'a') {   // "raw"
+    int hz = 20; bool raw = false; bool compact = false;
+    for (int i = 1; i < argc; i++) {
+        if (argv[i][0] == 'r' && argv[i][1] == 'a') {        // "raw"
             raw = true;
+        } else if (argv[i][0] == 'c') {                       // "compact"
+            compact = true;
         } else {
             int v = 0;
             for (const char *s = argv[i]; *s >= '0' && *s <= '9'; s++)
@@ -218,10 +220,11 @@ static void hStream(int argc, char **argv, ProtoEmit emit) {
             if (v > 0) hz = v;
         }
     }
-    telemetryStreamSet(hz, raw);
+    telemetryStreamSet(hz, raw, compact);
     char *b = appS(o, "ok stream=on hz=");
     b = appU(b, (uint32_t)hz);
-    if (raw) b = appS(b, " raw=1");
+    if (compact)  b = appS(b, " compact=1");
+    else if (raw) b = appS(b, " raw=1");
     *b = '\0';
     emit(o);
 }
