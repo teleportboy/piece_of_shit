@@ -8,7 +8,8 @@ use crate::state::AppState;
 use crate::transport::Transport;
 use crate::ui::theme::Theme;
 use crate::ui::{render, InputState};
-use crate::views::{self, CsvRecorder};
+use crate::recorder::Recorder;
+use crate::views;
 use anyhow::Result;
 use ratatui::text::{Line, Span};
 use std::collections::VecDeque;
@@ -19,7 +20,7 @@ pub struct App {
     pub input: InputState,
     pub theme: Theme,
     pub tx: Box<dyn Transport>,
-    pub recorder: Option<CsvRecorder>,
+    pub recorder: Option<Recorder>,
     pub view: String,
     pub running: bool,
     // request/response pump
@@ -259,9 +260,36 @@ impl App {
                     self.state.history.push("zero: нет данных (датчик не отвечает)".into());
                 }
             }
-            CompositeKind::Record(path) => {
-                self.recorder = Some(CsvRecorder::create(&path)?);
-                self.state.history.push(format!("recording → {path}"));
+            CompositeKind::RecordStart(name) => {
+                let g_fs = self
+                    .state
+                    .config
+                    .get("g.fs")
+                    .and_then(|v| v.parse::<u32>().ok())
+                    .unwrap_or(250);
+                let base = if name.contains('/') { name.clone() } else { format!("data/{name}") };
+                match Recorder::create(&base, g_fs) {
+                    Ok(r) => {
+                        self.state.history.push(format!("запись → {base}.{{txt,csv}}"));
+                        self.echo(format!(
+                            "recording → {base}.txt + {base}.csv  (углы: accel12/accel16/+gyro)"
+                        ));
+                        self.recorder = Some(r);
+                    }
+                    Err(e) => self.echo(format!("не открыть {base}: {e}")),
+                }
+            }
+            CompositeKind::RecordStop => {
+                if let Some(mut r) = self.recorder.take() {
+                    let _ = r.flush();
+                    self.echo(format!(
+                        "запись остановлена: {} строк → {}.{{txt,csv}}",
+                        r.rows(),
+                        r.base()
+                    ));
+                } else {
+                    self.echo("запись не велась".into());
+                }
             }
             CompositeKind::Watch(addr) => {
                 self.pending.push_back(format!("reg get 0x{addr:02X}"));
@@ -307,7 +335,7 @@ impl App {
                 Msg::Tel(t) => {
                     self.last_tel_at = Instant::now();
                     if let Some(r) = self.recorder.as_mut() {
-                        let _ = r.write_tel(t);
+                        let _ = r.write(t, &line);
                     }
                 }
                 _ => self.render_msg(&msg),

@@ -172,6 +172,24 @@ fn parse_cap(rest: &str) -> Cap {
     c
 }
 
+/// Parse the compact raw-stream line "tickMs ax ay az gx gy gz t" (8 ints, space-
+/// separated) emitted by `stream <hz> compact`. Stores raw int16 LSBs (as i32)
+/// into Telemetry with raw=true; temp_c holds the raw temp LSB (host decodes °C).
+fn parse_raw_stream(line: &str) -> Option<Telemetry> {
+    let p: Vec<&str> = line.split_whitespace().collect();
+    if p.len() != 8 {
+        return None;
+    }
+    Some(Telemetry {
+        ms: p[0].parse::<u64>().ok()?,
+        xl_mg: Some([p[1].parse().ok()?, p[2].parse().ok()?, p[3].parse().ok()?]),
+        g_mdps: Some([p[4].parse().ok()?, p[5].parse().ok()?, p[6].parse().ok()?]),
+        temp_c: Some(p[7].parse::<i32>().ok()? as f32),
+        st: None,
+        raw: true,
+    })
+}
+
 // ── public API ────────────────────────────────────────────────────────────────
 
 pub fn parse_line(line: &str) -> Msg {
@@ -189,7 +207,8 @@ pub fn parse_line(line: &str) -> Msg {
         "tel"  => Msg::Tel(parse_tel(&rest)),
         "evt"  => Msg::Evt(parse_evt(&rest)),
         "cap"  => Msg::Cap(parse_cap(&rest)),
-        _      => Msg::Log(line.to_string()),
+        // compact raw stream ("ms ax ay az gx gy gz t") or unrecognized -> log
+        _      => parse_raw_stream(line).map_or_else(|| Msg::Log(line.to_string()), Msg::Tel),
     }
 }
 
@@ -288,6 +307,24 @@ mod tests {
     #[test]
     fn unrecognized_first_token_becomes_log() {
         assert_eq!(parse_line("garbage here"), Msg::Log("garbage here".into()));
+    }
+
+    #[test]
+    fn parse_compact_raw_stream() {
+        // "tickMs ax ay az gx gy gz t"
+        let m = parse_line("3316 15778 1880 4790 3 -372 -79 -1461");
+        match m {
+            Msg::Tel(t) => {
+                assert_eq!(t.ms, 3316);
+                assert_eq!(t.xl_mg, Some([15778, 1880, 4790]));
+                assert_eq!(t.g_mdps, Some([3, -372, -79]));
+                assert_eq!(t.temp_c, Some(-1461.0));
+                assert!(t.raw);
+            }
+            _ => panic!("not tel"),
+        }
+        // wrong field count stays a log line
+        assert!(matches!(parse_line("1 2 3"), Msg::Log(_)));
     }
 
     #[test]

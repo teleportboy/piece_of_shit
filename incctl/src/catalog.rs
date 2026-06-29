@@ -25,7 +25,8 @@ pub struct Command {
 pub enum CompositeKind {
     Zero,
     Angles,
-    Record(String),
+    RecordStart(String),
+    RecordStop,
     Watch(u8),
     Help(Option<String>),
     Quit,
@@ -469,11 +470,14 @@ pub static CATALOG: &[Command] = &[
         map: map_fifo,
     },
     Command {
-        name: "/record", args: "<file.csv>", desc: "пишет поток в CSV", hint: "CLI-side",
+        name: "/record", args: "<имя|stop>", desc: "запись потока в .txt + .csv", hint: "CLI-side",
         group: "buffer", use_: "useful", cfg_key: "",
         help: &[
-            "Пишет поток телеметрии в CSV-файл на диск",
-            "(время, accel, gyro, temp).",
+            "Пишет сырой поток (stream … compact) в два файла:",
+            "<имя>.txt (сырьё как есть) + <имя>.csv (значения +",
+            "3 угла: accel12/accel16/accel+gyro для Excel).",
+            "Имя — путь: data/ODR_104_SMOOTH_C0/six_positions.",
+            "/record stop — остановить запись.",
         ],
         map: |_| Ok(vec![]),
     },
@@ -687,10 +691,13 @@ pub fn resolve(input: &str) -> Result<Resolved> {
             )))
         }
         "/record" => {
-            let f = args
+            let a = *args
                 .first()
-                .ok_or_else(|| anyhow::anyhow!("/record <file.csv>"))?;
-            return Ok(Resolved::Composite(CompositeKind::Record(f.to_string())));
+                .ok_or_else(|| anyhow::anyhow!("/record <имя|stop>"))?;
+            if a == "stop" || a == "off" {
+                return Ok(Resolved::Composite(CompositeKind::RecordStop));
+            }
+            return Ok(Resolved::Composite(CompositeKind::RecordStart(a.to_string())));
         }
         "/watch" => {
             let a = args

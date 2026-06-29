@@ -1,9 +1,11 @@
+mod angles;
 mod app;
 mod catalog;
 mod modbus;
 mod modbus_app;
 mod modbus_runner;
 mod proto;
+mod recorder;
 mod state;
 mod transport;
 mod ui;
@@ -200,6 +202,124 @@ fn run_probe(args: &Args, cmds: &str) -> Result<()> {
     Ok(())
 }
 
+/// Remove `--flag value` (or bare `--flag`) from argv, returning the value if any.
+fn take_opt(rest: &mut Vec<String>, flag: &str) -> Option<String> {
+    let p = rest.iter().position(|a| a == flag)?;
+    let has_val = p + 1 < rest.len() && !rest[p + 1].starts_with("--");
+    if has_val {
+        let v = rest[p + 1].clone();
+        rest.drain(p..=p + 1);
+        Some(v)
+    } else {
+        rest.remove(p);
+        None
+    }
+}
+
+/// SMOOTH byte (80/A0/C0/E0) or enum (0..3) -> xl.hpcf (LPF2 cutoff selector).
+fn smooth_to_hpcf(s: &str) -> Option<u32> {
+    match s.trim_start_matches("0x").trim_start_matches("0X").to_uppercase().as_str() {
+        "80" | "0" => Some(0), // ODR/50
+        "A0" | "1" => Some(1), // ODR/100
+        "C0" | "2" => Some(2), // ODR/9
+        "E0" | "3" => Some(3), // ODR/400
+        _ => None,
+    }
+}
+
+/// Stop any active stream and wait for a quiet half-duplex bus (silent 300 ms),
+/// nudging "stream off" whenever a telemetry line still appears (collisions can
+/// swallow a single stop). Required before sending commands cleanly.
+fn stop_stream_quiet(tx: &mut dyn transport::Transport) -> Result<()> {
+    use std::time::{Duration, Instant};
+    tx.write_line("stream off")?;
+    let deadline = Instant::now() + Duration::from_millis(2500);
+    let mut last_rx = Instant::now();
+    while Instant::now() < deadline {
+        match tx.read_line()? {
+            Some(l) => {
+                last_rx = Instant::now();
+                if matches!(proto::parse_line(&l), proto::Msg::Tel(_)) {
+                    tx.write_line("stream off")?;
+                }
+            }
+            None => {
+                if last_rx.elapsed() >= Duration::from_millis(300) {
+                    break;
+                }
+                std::thread::sleep(Duration::from_millis(8));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Headless scenario capture: configure ODR/SMOOTH, start `stream <hz> compact`,
+/// record the raw stream to <base>.txt + <base>.csv (with 3 angle columns) for
+/// `secs` seconds, then stop. For scripted data collection by the intern.
+fn run_record(args: &Args, name: &str, odr: Option<&str>, smooth: Option<&str>, secs: f64) -> Result<()> {
+    use crate::recorder::Recorder;
+    use std::time::{Duration, Instant};
+
+    let mut tx = make_transport(args);
+    tx.connect()?;
+    pump(tx.as_mut(), 300)?; // drain banner / residue
+    stop_stream_quiet(tx.as_mut())?; // quiet bus so setup commands land cleanly
+
+    // configure the sensor: ODR (accel+gyro) and SMOOTH (LPF2 cutoff)
+    let mut setup: Vec<String> = Vec::new();
+    if let Some(o) = odr {
+        setup.push(format!("set xl.odr {o}"));
+        setup.push(format!("set g.odr {o}"));
+    }
+    if let Some(s) = smooth {
+        setup.push("set xl.lpf2 1".to_string());
+        if let Some(h) = smooth_to_hpcf(s) {
+            setup.push(format!("set xl.hpcf {h}"));
+        }
+    }
+    for cmd in &setup {
+        println!("   {cmd}");
+        tx.write_line(cmd)?;
+        pump(tx.as_mut(), 200)?;
+    }
+
+    // stream rate = ODR (each emit is a fresh sample); default 104 Hz
+    let hz: u32 = odr.and_then(|s| s.parse().ok()).unwrap_or(104);
+
+    // file base: data/ODR_<odr>_SMOOTH_<smooth>/<name> when both given (the matrix layout)
+    let base = if name.contains('/') {
+        name.to_string()
+    } else if let (Some(o), Some(s)) = (odr, smooth) {
+        let s = s.trim_start_matches("0x").trim_start_matches("0X").to_uppercase();
+        format!("data/ODR_{o}_SMOOTH_{s}/{name}")
+    } else {
+        format!("data/{name}")
+    };
+
+    let mut rec = Recorder::create(&base, 250)?;
+    println!("recording → {base}.txt + {base}.csv   ({hz} Hz compact, {secs:.0}s)");
+
+    tx.write_line(&format!("stream {hz} compact"))?;
+    let end = Instant::now() + Duration::from_secs_f64(secs);
+    while Instant::now() < end {
+        match tx.read_line()? {
+            Some(l) => {
+                if let proto::Msg::Tel(t) = proto::parse_line(&l) {
+                    if t.raw {
+                        let _ = rec.write(&t, &l);
+                    }
+                }
+            }
+            None => std::thread::sleep(Duration::from_millis(2)),
+        }
+    }
+    let _ = tx.write_line("stream off");
+    rec.flush()?;
+    println!("готово: {} строк → {base}.{{txt,csv}}", rec.rows());
+    Ok(())
+}
+
 fn main() -> Result<()> {
     let mut argv: Vec<String> = std::env::args().skip(1).collect();
 
@@ -233,6 +353,19 @@ fn main() -> Result<()> {
     }
 
     // ── Text backend (original) ────────────────────────────────────────────────
+    // `--record <name> [--odr N] [--smooth 80|A0|C0|E0] [--secs N]` headless capture.
+    if argv.iter().any(|a| a == "--record") {
+        let mut rest = argv.clone();
+        let name = take_opt(&mut rest, "--record")
+            .ok_or_else(|| anyhow::anyhow!("--record <name> [--odr N] [--smooth C0] [--secs N]"))?;
+        let odr = take_opt(&mut rest, "--odr");
+        let smooth = take_opt(&mut rest, "--smooth");
+        let secs = take_opt(&mut rest, "--secs")
+            .and_then(|s| s.parse::<f64>().ok())
+            .unwrap_or(10.0);
+        let args = parse_args(rest)?;
+        return run_record(&args, &name, odr.as_deref(), smooth.as_deref(), secs);
+    }
     // `--probe "cmd1; cmd2"` runs a headless paced validation and exits.
     if let Some(pos) = argv.iter().position(|a| a == "--probe") {
         let cmds = argv.get(pos + 1).cloned().unwrap_or_default();

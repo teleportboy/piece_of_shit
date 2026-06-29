@@ -52,13 +52,19 @@ impl Transport for TcpTransport {
                 let (tx, rx) = channel::<String>();
                 thread::spawn(move || {
                     let mut reader = BufReader::new(reader_stream);
-                    let mut buf = String::new();
+                    // Read raw bytes up to '\n', then decode lossily. RS485 idle noise and
+                    // half-duplex collision artifacts inject non-UTF-8 bytes; reading into a
+                    // String via read_line() would return InvalidData and KILL this thread on
+                    // the first garbage byte. read_until + from_utf8_lossy keeps it alive —
+                    // a corrupt line just becomes an unparsable Log, not a dead transport.
+                    let mut buf: Vec<u8> = Vec::new();
                     loop {
                         buf.clear();
-                        match reader.read_line(&mut buf) {
+                        match reader.read_until(b'\n', &mut buf) {
                             Ok(0) => break, // EOF
                             Ok(_) => {
-                                let line = buf.trim_end_matches(['\r', '\n']).to_string();
+                                let line = String::from_utf8_lossy(&buf);
+                                let line = line.trim_end_matches(['\r', '\n']).to_string();
                                 if tx.send(line).is_err() {
                                     break;
                                 }

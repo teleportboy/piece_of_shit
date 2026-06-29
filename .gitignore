@@ -22,3 +22,8 @@
 
 # incv3 firmware CMake build dir
 /incv3/build/
+
+# ── Собранное сырьё (runtime-вывод записей --record, не исходники) ──
+# путь data/ — относительно CWD запуска incctl: из repo-root или из incctl/
+/data/
+/incctl/data/

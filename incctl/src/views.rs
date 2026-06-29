@@ -1,10 +1,9 @@
-// views.rs — live dashboard panels (accel/gyro/temp/angles), angles math, reg formatter, CsvRecorder
+// views.rs — live dashboard panels (accel/gyro/temp/angles), angles math, reg formatter.
+// (Файловая запись сырья вынесена в recorder.rs::Recorder.)
 use crate::proto::Telemetry;
 use crate::ui::theme::Theme;
 use ratatui::style::{Color, Style};
 use ratatui::text::{Line, Span};
-use std::fs::File;
-use std::io::{self, Write};
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
@@ -212,39 +211,6 @@ pub fn fmt_reg(addr: u8, value: u8, name: &str, changed: bool, theme: &Theme) ->
     Line::from(spans)
 }
 
-// ── CsvRecorder ───────────────────────────────────────────────────────────────
-
-pub struct CsvRecorder {
-    file: File,
-}
-
-impl CsvRecorder {
-    pub fn create(path: &str) -> io::Result<Self> {
-        let mut file = File::create(path)?;
-        writeln!(file, "ms,xl_x,xl_y,xl_z,g_x,g_y,g_z,temp_c,st")?;
-        Ok(Self { file })
-    }
-
-    pub fn write_tel(&mut self, t: &Telemetry) -> io::Result<()> {
-        let triple = |v: Option<[i32; 3]>| match v {
-            Some([a, b, c]) => format!("{a},{b},{c}"),
-            None => ",,".to_string(),
-        };
-        let temp = t.temp_c.map(|c| format!("{c}")).unwrap_or_default();
-        let st = t.st.map(|s| s.to_string()).unwrap_or_default();
-        writeln!(
-            self.file,
-            "{},{},{},{},{}",
-            t.ms,
-            triple(t.xl_mg),
-            triple(t.g_mdps),
-            temp,
-            st
-        )?;
-        self.file.flush()
-    }
-}
-
 // ── tests ─────────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
@@ -294,28 +260,5 @@ mod tests {
         let t = Theme::default_theme();
         let line = fmt_reg(0x10, 0x40, "CTRL1_XL", true, &t);
         assert!(line.spans.iter().any(|s| s.style == t.warn_style()));
-    }
-
-    #[test]
-    fn csv_recorder_writes_header_and_row() {
-        let dir = std::env::temp_dir();
-        let path = dir.join("incctl_test.csv");
-        let p = path.to_str().unwrap();
-        {
-            let mut r = CsvRecorder::create(p).unwrap();
-            r.write_tel(&Telemetry {
-                ms: 5,
-                xl_mg: Some([1, 2, 3]),
-                g_mdps: Some([4, 5, 6]),
-                temp_c: Some(20.5),
-                st: Some(7),
-                raw: false,
-            })
-            .unwrap();
-        }
-        let body = std::fs::read_to_string(p).unwrap();
-        assert!(body.starts_with("ms,xl_x,xl_y,xl_z,g_x,g_y,g_z,temp_c,st"));
-        assert!(body.contains("5,1,2,3,4,5,6,20.5,7"));
-        std::fs::remove_file(p).ok();
     }
 }
