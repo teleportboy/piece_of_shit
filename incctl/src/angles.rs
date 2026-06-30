@@ -25,11 +25,15 @@ pub struct Angles3 {
 pub struct AngleEngine {
     alpha: f32,         // доверие гироскопу (0.98)
     g_dps_per_lsb: f32, // °/с на LSB (8.75/1000 для ±250 dps)
-    bias_g: [f32; 3],   // gyro bias (LSB), вычитается
+    bias_g: [f32; 3],   // gyro bias (в единицах g_mdps: LSB для raw / m°/с для decoded), вычитается
     comp_roll: f32,
     comp_pitch: f32,
     last_ms: Option<u64>,
     inited: bool,
+    // авто-калибровка gyro bias: усредняем следующие bias_cal_left сэмплов (датчик в покое)
+    bias_cal_left: u32,
+    bias_accum: [f32; 3],
+    bias_n: u32,
 }
 
 impl AngleEngine {
@@ -51,14 +55,19 @@ impl AngleEngine {
             comp_pitch: 0.0,
             last_ms: None,
             inited: false,
+            bias_cal_left: 0,
+            bias_accum: [0.0; 3],
+            bias_n: 0,
         }
     }
 
-    /// Установить gyro bias (LSB) — среднее в покое. По умолчанию 0.
-    /// v2: вызовется из калибровки покоя перед записью сценария.
-    #[allow(dead_code)]
-    pub fn set_bias(&mut self, bias: [f32; 3]) {
-        self.bias_g = bias;
+    /// Запустить авто-калибровку gyro bias по следующим `n` сэмплам (датчик держать
+    /// в покое). Пока идёт — comp держится на акселе, не дрейфует. По завершении
+    /// среднее гиро вычитается из скорости -> comp в покое сидит ровно.
+    pub fn calibrate_gyro(&mut self, n: u32) {
+        self.bias_cal_left = n;
+        self.bias_accum = [0.0; 3];
+        self.bias_n = 0;
     }
 
     /// Один сэмпл (raw int16 в xl_mg/g_mdps) -> все 3 угла. Продвигает comp-состояние.
@@ -80,6 +89,22 @@ impl AngleEngine {
             _ => 0.0,
         };
         self.last_ms = Some(t.ms);
+
+        // авто-калибровка gyro bias: усредняем гиро в покое; пока идёт — comp = accel
+        // (не интегрируем неоткалиброванный гиро, чтобы угол не уползал).
+        if self.bias_cal_left > 0 {
+            self.bias_accum[0] += gx as f32;
+            self.bias_accum[1] += gy as f32;
+            self.bias_n += 1;
+            self.bias_cal_left -= 1;
+            if self.bias_cal_left == 0 && self.bias_n > 0 {
+                let n = self.bias_n as f32;
+                self.bias_g = [self.bias_accum[0] / n, self.bias_accum[1] / n, 0.0];
+            }
+            self.comp_roll = a16.0;
+            self.comp_pitch = a16.1;
+            return Some(Angles3 { a12, a16, comp: (self.comp_roll, self.comp_pitch) });
+        }
 
         // gyro rate (°/с): roll вокруг оси X, pitch вокруг оси Y.
         // Поток compact/raw -> g_mdps это сырой int16 LSB -> ×(mdps/LSB)/1000.

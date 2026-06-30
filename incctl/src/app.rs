@@ -259,7 +259,9 @@ impl App {
                         self.pending.push_back(format!("set offset.x {x}"));
                         self.pending.push_back(format!("set offset.y {y}"));
                         self.pending.push_back(format!("set offset.z {z}"));
-                        self.echo("zero: текущее положение принято за 0".into());
+                        // заодно перекалибровать gyro bias по текущему покою (для comp-угла)
+                        self.angle_engine.calibrate_gyro(40);
+                        self.echo("zero: положение принято за 0 + калибрую gyro bias (покой)".into());
                     }
                 } else {
                     self.state.history.push("zero: нет данных (датчик не отвечает)".into());
@@ -516,6 +518,9 @@ impl App {
         ] {
             self.init_queue.push_back(q.to_string());
         }
+        // авто-обнуление gyro bias по первым ~40 сэмплам (датчик в покое при старте) —
+        // чтобы живой comp-угол не уползал от некалиброванного нуля гироскопа.
+        self.angle_engine.calibrate_gyro(40);
 
         enable_raw_mode()?;
         let mut out = stdout();
@@ -553,6 +558,7 @@ impl App {
         for q in ["ping", "get xl.odr", "get g.odr"] {
             self.init_queue.push_back(q.to_string());
         }
+        self.angle_engine.calibrate_gyro(40);
         let end = Instant::now() + Duration::from_secs(secs);
         let mut last = Instant::now() - Duration::from_millis(500);
         let mut tel_updates = 0u32;
