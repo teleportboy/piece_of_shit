@@ -2,6 +2,7 @@
 // collision-free on half-duplex); settings are paced commands; live panels show the
 // latest telemetry. Stream verbs are intercepted into poll control.
 
+use crate::angles::AngleEngine;
 use crate::catalog::{self, CompositeKind, Resolved};
 use crate::proto::{self, Msg};
 use crate::state::AppState;
@@ -21,6 +22,9 @@ pub struct App {
     pub theme: Theme,
     pub tx: Box<dyn Transport>,
     pub recorder: Option<Recorder>,
+    /// движок 3 углов для живых панелей (тот же расчёт, что в .csv); comp интегрирует
+    /// гиро по времени, поэтому состояние живёт здесь и кормится на каждый сэмпл.
+    angle_engine: AngleEngine,
     pub view: String,
     pub running: bool,
     // request/response pump
@@ -62,6 +66,7 @@ impl App {
             },
             tx,
             recorder: None,
+            angle_engine: AngleEngine::new(0.98, 250),
             view: "accel".to_string(),
             running: true,
             polling: true,
@@ -337,6 +342,10 @@ impl App {
                     if let Some(r) = self.recorder.as_mut() {
                         let _ = r.write(t, &line);
                     }
+                    // те же 3 угла, что идут в .csv -> в панель «углы»
+                    if let Some(a) = self.angle_engine.feed(t) {
+                        self.state.last_angles = Some(a);
+                    }
                 }
                 _ => self.render_msg(&msg),
             }
@@ -495,6 +504,7 @@ impl App {
         self.state.connected = self.tx.is_connected();
         self.flush_bus(300);
         for q in [
+            "stream off", // погасить чужой непрерывный стрим -> чистый read-поллинг без коллизий
             "ping",
             "get xl.odr",
             "get xl.fs",
@@ -570,8 +580,14 @@ impl App {
             self.config_self_heal();
             self.telemetry_watchdog();
             if last.elapsed() >= Duration::from_millis(500) {
+                let ang = self.state.last_angles.map(|a| {
+                    format!(
+                        "12[{:+.1},{:+.1}] 16[{:+.1},{:+.1}] comp[{:+.1},{:+.1}]",
+                        a.a12.0, a.a12.1, a.a16.0, a.a16.1, a.comp.0, a.comp.1
+                    )
+                });
                 eprintln!(
-                    "tel_updates={tel_updates} last_ms={prev_ms:?} awaiting={} init={} cfg={} last_sent={last_sent:?}",
+                    "tel_updates={tel_updates} last_ms={prev_ms:?} awaiting={} init={} cfg={} last_sent={last_sent:?} углы={ang:?}",
                     self.awaiting,
                     self.init_queue.len(),
                     self.state.config.len(),

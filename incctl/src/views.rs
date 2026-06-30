@@ -15,18 +15,6 @@ fn val_span(s: String, theme: &Theme) -> Span<'static> {
     Span::styled(s, theme.value_style())
 }
 
-// ── angles ────────────────────────────────────────────────────────────────────
-
-/// Compute roll/pitch in degrees from accelerometer vector (mg).
-/// Flat (z = +1g, x = y = 0) -> (0.0, 0.0).
-pub fn angles(t: &Telemetry) -> Option<(f32, f32)> {
-    let [x, y, z] = t.xl_mg?;
-    let (x, y, z) = (x as f32, y as f32, z as f32);
-    let roll = y.atan2(z).to_degrees();
-    let pitch = (-x).atan2((y * y + z * z).sqrt()).to_degrees();
-    Some((roll, pitch))
-}
-
 // ── live panels (multi-line bodies for the dashboard) ──────────────────────────
 
 const DASH: &str = "\u{2014}"; // em dash for "no data"
@@ -72,25 +60,22 @@ pub fn panel_temp(tel: Option<&Telemetry>, theme: &Theme) -> Vec<Line<'static>> 
     }
 }
 
-pub fn panel_angles(tel: Option<&Telemetry>, theme: &Theme) -> Vec<Line<'static>> {
-    match tel.and_then(angles) {
-        Some((roll, pitch)) => {
-            let st = |a: f32| {
-                if a.abs() > 45.0 {
-                    theme.err_style()
-                } else {
-                    theme.value_style()
-                }
+/// Три метода угла (roll/pitch) одной панелью — ровно то, что пишется в .csv:
+/// accel 12-бит, accel 16-бит, accel+gyro (комплементарный). Считается движком
+/// angles::AngleEngine в app на каждый сэмпл.
+pub fn panel_angles3(a: Option<crate::angles::Angles3>, theme: &Theme) -> Vec<Line<'static>> {
+    match a {
+        Some(a) => {
+            let row = |label: &str, rp: (f32, f32), color: Color| {
+                Line::from(vec![
+                    Span::styled(format!(" {label:<5} "), theme.dim_style()),
+                    Span::styled(format!("{:+6.1} {:+6.1}", rp.0, rp.1), style_fg(color)),
+                ])
             };
             vec![
-                Line::from(vec![
-                    Span::styled(" roll  ".to_string(), theme.dim_style()),
-                    Span::styled(format!("{roll:+6.1}\u{b0}"), st(roll)),
-                ]),
-                Line::from(vec![
-                    Span::styled(" pitch ".to_string(), theme.dim_style()),
-                    Span::styled(format!("{pitch:+6.1}\u{b0}"), st(pitch)),
-                ]),
+                row("акс12", a.a12, theme.accel),
+                row("акс16", a.a16, theme.accel),
+                row("+гиро", a.comp, theme.gyro),
             ]
         }
         None => vec![Line::from(Span::styled(format!("  {DASH}"), theme.dim_style()))],
@@ -221,24 +206,6 @@ mod tests {
 
     fn tel_xl(x: i32, y: i32, z: i32) -> Telemetry {
         Telemetry { ms: 1, xl_mg: Some([x, y, z]), ..Default::default() }
-    }
-
-    #[test]
-    fn angles_flat_is_zero() {
-        let (roll, pitch) = angles(&tel_xl(0, 0, 1000)).unwrap();
-        assert!(roll.abs() < 0.01, "roll {roll}");
-        assert!(pitch.abs() < 0.01, "pitch {pitch}");
-    }
-
-    #[test]
-    fn angles_tilt_x_gives_pitch() {
-        let (_roll, pitch) = angles(&tel_xl(1000, 0, 0)).unwrap();
-        assert!((pitch + 90.0).abs() < 0.5, "pitch {pitch}");
-    }
-
-    #[test]
-    fn angles_none_without_accel() {
-        assert!(angles(&Telemetry { ms: 1, ..Default::default() }).is_none());
     }
 
     #[test]

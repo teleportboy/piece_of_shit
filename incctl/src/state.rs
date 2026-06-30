@@ -19,6 +19,9 @@ pub struct AppState {
     pub config: BTreeMap<String, String>,
     pub caps: BTreeMap<String, Cap>,
     pub last_tel: Option<Telemetry>,
+    /// 3 метода угла (accel12/accel16/accel+gyro), считаются движком в app на каждый
+    /// сэмпл — те же значения, что пишутся в .csv. Показываются в панели «углы».
+    pub last_angles: Option<crate::angles::Angles3>,
     pub history: Vec<String>,
     pub output: Vec<Line<'static>>,
     pub stream: Option<StreamInfo>,

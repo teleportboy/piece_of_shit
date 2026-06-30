@@ -221,10 +221,10 @@ fn render_panels(frame: &mut Frame, area: Rect, state: &AppState, theme: &Theme)
     }
     let tel = state.last_tel.as_ref();
     let panels: [(&str, Vec<Line>); 4] = [
-        ("accel mg", views::panel_accel(tel, theme)),
+        ("accel (LSB)", views::panel_accel(tel, theme)),
         ("gyro \u{b0}/s", views::panel_gyro(tel, theme)),
         ("temp", views::panel_temp(tel, theme)),
-        ("наклон \u{b0}", views::panel_angles(tel, theme)),
+        ("углы\u{b0}  roll pitch", views::panel_angles3(state.last_angles, theme)),
     ];
     let pw = area.width / 4;
     for (i, (title, body)) in panels.into_iter().enumerate() {
@@ -524,8 +524,8 @@ mod tests {
         assert!(out.contains("команды"));
         assert!(out.contains("ISM330DLC")); // output window device-identity header
         assert!(out.contains("инфо"));
-        assert!(out.contains("accel mg")); // live panels present
-        assert!(out.contains("наклон")); // tilt panel present
+        assert!(out.contains("accel (LSB)")); // live panels present
+        assert!(out.contains("углы")); // angle panel present (3 метода: акс12/акс16/+гиро)
         assert!(out.contains("настройки")); // semantic group label
     }
 
