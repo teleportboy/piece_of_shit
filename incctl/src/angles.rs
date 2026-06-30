@@ -81,9 +81,13 @@ impl AngleEngine {
         };
         self.last_ms = Some(t.ms);
 
-        // gyro rate (°/с): roll вокруг оси X, pitch вокруг оси Y
-        let rate_roll = (gx as f32 - self.bias_g[0]) * self.g_dps_per_lsb;
-        let rate_pitch = (gy as f32 - self.bias_g[1]) * self.g_dps_per_lsb;
+        // gyro rate (°/с): roll вокруг оси X, pitch вокруг оси Y.
+        // Поток compact/raw -> g_mdps это сырой int16 LSB -> ×(mdps/LSB)/1000.
+        // Декодированный поток (TUI `read`) -> g_mdps уже в m°/с -> просто /1000.
+        // Без этого живой TUI завышал бы скорость гиро в ~8.75× и comp улетал.
+        let g_to_dps = if t.raw { self.g_dps_per_lsb } else { 0.001 };
+        let rate_roll = (gx as f32 - self.bias_g[0]) * g_to_dps;
+        let rate_pitch = (gy as f32 - self.bias_g[1]) * g_to_dps;
         self.comp_roll = self.alpha * (self.comp_roll + rate_roll * dt) + (1.0 - self.alpha) * a16.0;
         self.comp_pitch = self.alpha * (self.comp_pitch + rate_pitch * dt) + (1.0 - self.alpha) * a16.1;
 
@@ -142,5 +146,26 @@ mod tests {
             last = e.feed(&sample(i * 10, [0, 0, 16384], [1000, 0, 0])).unwrap();
         }
         assert!(last.comp.0 > 1.0, "comp roll should drift up by gyro, got {}", last.comp.0);
+    }
+
+    #[test]
+    fn decoded_gyro_scaled_correctly() {
+        // Декодированный поток (TUI `read`): gyro уже в m°/с, raw=false. 10°/с по roll,
+        // плоский акселерометр. С ВЕРНЫМ масштабом comp дрейфует слабо (~5°); со старым
+        // багом (домножение на 8.75) улетел бы за 40° — ровно то, что видел пользователь.
+        let mut e = AngleEngine::new(0.98, 250);
+        let decoded = |ms: u64, g: [i32; 3]| Telemetry {
+            ms, xl_mg: Some([0, 0, 1000]), g_mdps: Some(g), temp_c: Some(0.0), st: None, raw: false,
+        };
+        e.feed(&decoded(0, [10000, 0, 0]));
+        let mut last = Angles3::default();
+        for i in 1..=100u64 {
+            last = e.feed(&decoded(i * 10, [10000, 0, 0])).unwrap();
+        }
+        assert!(
+            last.comp.0 > 1.0 && last.comp.0 < 12.0,
+            "comp roll {} — ожидалось ~5° (баг дал бы >40)",
+            last.comp.0
+        );
     }
 }
